@@ -33,6 +33,10 @@ h1{font-family:"RB","Reem Kufi",sans-serif;font-weight:700;font-size:clamp(32px,
 footer .contact a{color:#cfe3de}
 body.tool-only .proof-head>p,body.tool-only footer{display:none}
 body.tool-only .proof{border:0}
+.fonts{display:grid;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.fonts span{display:flex;flex-wrap:wrap;gap:8px}
+.fonts a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;direction:ltr}
+.fonts small{color:var(--muted)}
 .qnote{display:none!important}
 body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
 .intro p{margin:0 0 12px;font-size:16.5px;color:#d9e8e4;max-width:62ch}
@@ -176,9 +180,9 @@ body.tool-only .back{display:inline-block}
     <p>ولا يُعدّ ما أجازه مجمع اللغة العربية بالقاهرة خطأً.</p>
     <p><b>لتظهر الآيات في ملفك</b> ثبّت خط النمط الذي اخترته على جهازك (مرة واحدة)، وإلا ظهرت الآيات رموزًا غير مقروءة:</p>
     <ul>
-     <li><a href="https://fonts.qurancomplex.gov.sa/wp-content/uploads/fonts/UthmanicHafs_v22.zip" target="_blank" rel="noopener noreferrer">تحميل خط حفص العثماني (KFGQPC HAFS Uthmanic Script)</a> من موقع خطوط مجمع الملك فهد، أو من <a href="https://fonts.qurancomplex.gov.sa/" target="_blank" rel="noopener noreferrer">صفحة الخطوط في الموقع</a>.</li>
-     <li><a href="https://github.com/nuqayah/qpc-fonts/archive/refs/heads/master.zip" target="_blank" rel="noopener noreferrer">تحميل خطوط صفحات مصحف المدينة كاملة (ملف مضغوط)</a>: مجلد <code>mushaf-v2</code> للإصدار الجديد (QCF2001–QCF2604)، ومجلد <code>mushaf</code> للإصدار القديم (QCF_P001–QCF_P604). ويمكن تصفحها في <a href="https://github.com/nuqayah/qpc-fonts" target="_blank" rel="noopener noreferrer">مستودع الخطوط</a>.</li>
-     <li>أو ثبّت <a href="https://nashr.qurancomplex.gov.sa/" target="_blank" rel="noopener noreferrer">برنامج مصحف المدينة للنشر الحاسوبي</a> من مجمع الملك فهد، أو «قرآن وورد»، فيثبّت خطوط المصحف تلقائيًّا.</li>
+     <li><a href="https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/font/hafs.18.ttf" target="_blank" rel="noopener noreferrer" download>تحميل خط حفص العثماني</a> (ملف واحد، لنمط «حفص بالرسم العثماني»).</li>
+     <li>خطوط مصحف المدينة (الجديد والقديم) خطٌّ لكل صفحة من المصحف، فبعد انتهاء التدقيق تظهر لك أزرار تحميل الخطوط التي تحتاجها آيات ملفك وحدها.</li>
+     <li><a href="https://github.com/nuqayah/qpc-fonts/archive/refs/heads/master.zip" target="_blank" rel="noopener noreferrer" download>تحميل خطوط المصحف كلها دفعة واحدة</a> (ملف مضغوط كبير).</li>
     </ul>
     <small>التثبيت في Windows: افتح ملف الخط ثم اضغط «تثبيت» (ولخطوط الصفحات حدّدها كلها، ثم اختر «تثبيت» من القائمة). وفي Mac: افتحها في «دفتر الخطوط». ويذكر تقرير التدقيق أسماء الخطوط التي يحتاج إليها ملفك.</small>
    </details>
@@ -219,6 +223,7 @@ body.tool-only .back{display:inline-block}
      <button class="btn" id="dl1">تحميل الملف المدقَّق</button>
      <button class="btn ghost" id="dl2">تحميل تقرير التدقيق</button>
     </div>
+    <div class="fonts" id="rfonts" hidden><b>خطوط آيات ملفك:</b> <span id="rfonts-list"></span><small>ثبّت كل خط بعد تحميله ليظهر في Word.</small></div>
     <ol class="sample" id="rlist"></ol>
    </div>
   </div>
@@ -697,7 +702,7 @@ return {load,save,batches,prompt,plan,apply,report,ptext,quranEdits,QSTYLES};
 <script>
 {
 const $=s=>document.getElementById(s);
-let sampleReady=Promise.resolve(null),P=null,sample=null,downloads=null,file=null,S=null,ctl=null,out=null,Q=null,Qp=null;
+let whyNo="",sampleReady=Promise.resolve(null),P=null,sample=null,downloads=null,file=null,S=null,ctl=null,out=null,Q=null,Qp=null;
 const show=(id,v)=>{$(id).hidden=!v;};
 function err(msg){$("perr").textContent=msg||"";show("perr",!!msg);}
 function msg(t,frac){$("pmsg").textContent=t;if(frac!=null)$("bar").style.width=Math.round(frac*100)+"%";show("prog",true);}
@@ -769,6 +774,14 @@ async function finish(){
   const must=S.edits.filter(e=>e.level==="ملزم").length;
   $("rnums").innerHTML="";
   [[S.edits.length,"تصويبًا مظلَّلًا"],[must,"ملزمًا"],[S.sug.length,"اقتراحًا في التقرير"],[S.edits.filter(e=>e.quran).length,"آية بخط المصحف"]].forEach(([n,l])=>{const dv=document.createElement("div");const b=document.createElement("b");b.textContent=n;dv.append(b,l);$("rnums").append(dv);});
+  const fl=[...new Set(S.edits.filter(e=>e.quran).flatMap(e=>e.fonts||[]))].sort();
+  const fbox=$("rfonts-list");fbox.textContent="";
+  for(const f of fl){
+    const a=document.createElement("a");a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("download","");
+    a.href=f.startsWith("QCF2")?`https://raw.githubusercontent.com/nuqayah/qpc-fonts/master/mushaf-v2/${f}.ttf`:f.startsWith("QCF_P")?`https://raw.githubusercontent.com/nuqayah/qpc-fonts/master/mushaf/${f}.TTF`:"https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/font/hafs.18.ttf";
+    a.textContent=f;fbox.append(a);
+  }
+  show("rfonts",fl.length>0);
   const ol=$("rlist");ol.innerHTML="";
   for(const e of S.edits.slice(0,40)){
     const li=document.createElement("li"),del=document.createElement("del"),ins=document.createElement("ins"),sm=document.createElement("small");
@@ -789,7 +802,7 @@ $("go").addEventListener("click",async()=>{
   if(!sample){
     $("go").disabled=true;err("");msg("جارٍ الاتصال بـ Claude…",0);
     await sampleReady;$("go").disabled=false;
-    if(!sample){show("prog",false);err("تعذّر الاتصال بـ Claude من هذه الصفحة. تأكد أنك مسجّل الدخول في Claude، ثم أعد تحميل الصفحة وحاول مرة أخرى.");return;}
+    if(!sample){show("prog",false);err("تعذّر الاتصال بـ Claude من هذه الصفحة. تأكد أنك مسجّل الدخول في Claude، ثم أعد تحميل الصفحة وحاول مرة أخرى. (رمز: "+(whyNo||"?")+")");return;}
   }
   start();
 });
@@ -814,7 +827,7 @@ $("dl2").addEventListener("click",()=>dl("rep"));
   }
   $("go").disabled=!file;
   claude.use("downloads").then(d=>{downloads=d;}).catch(()=>{});
-  sampleReady=Promise.race([claude.use("sample").catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]).then(x=>{sample=x;return x;});
+  sampleReady=Promise.race([claude.use("sample").then(x=>{if(!x)whyNo="null";return x;}).catch(e=>{whyNo="err:"+((e&&e.code)||"");return null;}),new Promise(r=>setTimeout(()=>{whyNo=whyNo||"timeout";r(null);},25000))]).then(x=>{sample=x;return x;});
 })();
 }
 </script>
