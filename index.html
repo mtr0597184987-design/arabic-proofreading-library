@@ -75,6 +75,14 @@ body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
 .chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
 .chip span{opacity:.65;margin-inline-start:6px}
 main{max-width:1180px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+.cat{border-bottom:1px solid var(--line)}
+.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary h2{flex:1;margin:0;border:0;padding:14px 0}
+.cat summary::after{content:"عرض الكتب ▾";flex:none;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px}
+.cat[open] summary::after{content:"إخفاء ▴"}
+.cat summary:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px;border-radius:8px}
+.cat .list{padding:4px 0 22px}
 h2{font-family:"RB","Reem Kufi",sans-serif;font-weight:500;font-size:24px;margin:34px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:8px}
 h2 small{font:14px "IBM Plex Sans Arabic",sans-serif;color:var(--muted);white-space:nowrap}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:10px}
@@ -309,12 +317,12 @@ function render(){
   if(cat&&cat!==i+1)return;
   const items=DATA.filter(d=>d.c===i+1&&(!q||norm(d.t+" "+d.a+" "+d.k).includes(q)));
   if(!items.length)return;
-  out+=`<section><h2>${esc(c)}<small>${items.length} مصدر</small></h2><div class="list">`+items.map(d=>`
+  out+=`<details class="cat"${(q||cat)?" open":""}><summary><h2>${esc(c)}<small>${items.length} مصدر</small></h2></summary><div class="list">`+items.map(d=>`
    <article class="item"><h3>${esc(d.t)}</h3>
     <div class="meta">${esc(d.a)}${d.y?" — "+esc(d.y):""}${d.e?" — "+esc(d.e):""}</div>
     <div class="row"><span class="tag">${esc(d.k)}</span><span class="tag">${esc(d.f)}</span><span class="tag">${IMP[d.i]}</span>
      <a class="dl" href="${esc(d.u)}" target="_blank" rel="noopener noreferrer">تحميل المصدر</a></div>
-   </article>`).join("")+`</div></section>`;
+   </article>`).join("")+`</div></details>`;
  });
  $("#list").innerHTML=out||`<p class="empty">لا توجد مصادر مطابقة لبحثك.</p>`;
 }
