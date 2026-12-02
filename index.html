@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مكتبة التدقيق اللغوي والتحرير والصياغة الأكاديمية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 /* VOICE: هادئ ورصين، فهرس مكتبة علمية
    IDEA: ورقة مدقق لغوي عليها تصويبات بالحبر الأحمر
@@ -60,18 +60,69 @@ footer{background:var(--deep);color:#cfe3de;padding:28px max(5vw,16px);font-size
 footer div{max-width:1180px;margin:0 auto}
 @media(max-width:820px){.hero-in{grid-template-columns:minmax(0,1fr)}.sheet{transform:none}}
 @media(max-width:600px){.dl{width:100%;justify-content:center;margin-inline-start:0}}
+.go{display:inline-flex;align-items:center;margin-top:22px;background:#fff;color:var(--deep);text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;min-height:44px}
+.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.proof{background:var(--paper);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.proof-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.proof h2{border:0;padding:0;margin:0 0 10px;font-size:clamp(24px,3vw,32px);font-weight:700;display:block}
+.proof-head p{margin:0;color:var(--muted);max-width:52ch}
+.pbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,24px);display:grid;gap:16px}
+.drop{display:grid;gap:4px;border:2px dashed color-mix(in srgb,var(--deep) 35%,var(--line));border-radius:12px;padding:22px 18px;text-align:center;cursor:pointer;background:var(--paper)}
+.drop.over,.drop:focus-within{border-color:var(--red)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.drop span{font-size:14px;color:var(--muted)}
+.lv{border:0;margin:0;padding:0;display:grid;gap:8px}
+.lv legend{font-weight:600;margin-bottom:6px}
+.lv label{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px;min-height:44px}
+.lv label:has(input:checked){border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.lv input{margin-top:6px;accent-color:var(--deep)}
+.lv b{font-weight:600;margin-inline-end:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:10px;padding:10px 20px;min-height:46px;background:var(--red);color:#fff;cursor:pointer}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;justify-self:start}
+.open-p{margin:0;font-size:16px}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--deep);transition:width .4s}
+.prog p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.perr{margin:0;color:var(--red);font-weight:500}
+.rnums{display:flex;flex-wrap:wrap;gap:22px}
+.rnums div{font-size:14px;color:var(--muted)}.rnums b{display:block;font:700 30px/1.1 "Reem Kufi",sans-serif;color:var(--ink)}
+.sample{margin:0;padding-inline-start:22px;display:grid;gap:6px;font-size:15px;max-height:280px;overflow:auto}
+.sample del{color:var(--muted);text-decoration-color:var(--red)}
+.sample ins{text-decoration:none;background:#ffe866;color:#1d2b2a;padding:0 3px;border-radius:3px}
+.sample small{color:var(--muted);margin-inline-start:6px}
+.pnote{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+@media(max-width:820px){.proof-in{grid-template-columns:minmax(0,1fr)}}
+.note{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid var(--deep);border-radius:12px;padding:16px 20px;display:grid;gap:10px;font-size:15.5px}
+.note h3{margin:0;font-size:18px;font-weight:700;font-family:"Reem Kufi",sans-serif}
+.note summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.note summary::-webkit-details-marker{display:none}
+.note summary::after{content:"اعرض الملاحظة +";flex:none;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px}
+.note[open] summary::after{content:"أخفِ الملاحظة −"}
+.note summary:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:4px;border-radius:8px}
+.note:not([open]){gap:0}
+.note p{margin:0}
+.note ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.note a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
+.note small{color:var(--muted);font-size:14px}
+.sample ins.q{font-family:"Amiri Quran","Amiri",serif;font-size:18px;line-height:2}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero">
  <div class="hero-in">
   <div class="intro">
-   <span class="ed">الإصدار الأول</span>
    <h1>مكتبة التدقيق اللغوي والتحرير والصياغة الأكاديمية</h1>
    <p class="by">تجميع: <b>أ. عبد الحميد نبيل عبيد</b></p>
    <p>تجمع هذه المكتبة في مكان واحد ما أُتيح للتحميل الحر من كتب وأدلة ودراسات في سلامة الكتابة العربية: من قواعد النحو والصرف والإملاء والترقيم، إلى معاجم الخطأ والصواب، وأدلة التحرير الصحفي والإداري والأكاديمي، وأبحاث التصحيح اللغوي الآلي.</p>
    <p>وفكرتها أن تكون مرجعًا عمليًّا للمدقق والمحرر والباحث، وأساسًا معرفيًّا تُستخلص منه القواعد والأمثلة لبناء مهارة ذكية في التدقيق اللغوي والصياغة الأكاديمية. رُتّبت المصادر في ثمانية عشر تصنيفًا، وقُدّم الأهم في كل تصنيف، ولكل مصدر زر يحمّل ملفه من موقعه الأصلي مباشرة.</p>
    <div class="nums"><div><b>146</b>مصدرًا</div><div><b>18</b>تصنيفًا</div></div>
+   <a class="go" href="#proof">دقّق ملفك بالمهارة</a>
   </div>
   <div class="sheet" aria-hidden="true">
    <p><span class="cut">سوف</span> لن نتأخر في تسليم البحث</p>
@@ -83,6 +134,64 @@ footer div{max-width:1180px;margin:0 auto}
  </div>
 </header>
 
+<section class="proof" id="proof" aria-labelledby="proof-h">
+ <div class="proof-in">
+  <div class="proof-head">
+   <h2 id="proof-h">دقّق ملفك بمهارة التدقيق اللغوي</h2>
+   <p>ارفع ملف Word، فيدقّقه Claude فقرةً فقرة بمنهج المهارة ومراحلها، ثم يعيد إليك ملفين: الملف المدقَّق وكل تغيير فيه مظلَّل بالأصفر، وتقرير التدقيق في ملف Word. يعمل التدقيق بحسابك في Claude، ويُطلب إذنك عند أول استخدام.</p>
+  </div>
+  <div class="pbox">
+   <label class="drop" id="drop">
+    <input type="file" id="pf" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <b id="pf-name">اختر ملف Word (.docx) أو أفلته هنا</b>
+    <span id="pf-meta">يبقى الملف في متصفحك، ولا يُرسل منه إلى Claude إلا نص الفقرات.</span>
+   </label>
+   <fieldset class="lv">
+    <legend>مستوى التدخل</legend>
+    <label><input type="radio" name="lv" value="محافظ" checked><span><b>محافظ</b> التصحيح الملزم فقط، والتحسينات تُكتب في التقرير</span></label>
+    <label><input type="radio" name="lv" value="متوسط"><span><b>متوسط</b> ومعه معالجة الحشو والركاكة الواضحة</span></label>
+    <label><input type="radio" name="lv" value="شامل"><span><b>شامل</b> ومعه التحرير الأسلوبي والصياغة الأكاديمية</span></label>
+   </fieldset>
+   <fieldset class="lv">
+    <legend>نمط كتابة الآيات</legend>
+    <label><input type="radio" name="qs" value="v2" checked><span><b>مصحف المدينة – الإصدار الجديد</b> الرسم العثماني بخطوط صفحات المصحف (الافتراضي)</span></label>
+    <label><input type="radio" name="qs" value="v1"><span><b>مصحف المدينة – الإصدار القديم</b> بخطوط صفحات الطبعة القديمة</span></label>
+    <label><input type="radio" name="qs" value="hafs"><span><b>حفص بالرسم العثماني</b> بخط KFGQPC HAFS Uthmanic Script</span></label>
+    <label><input type="radio" name="qs" value="imlaei"><span><b>الإملائي المشكول</b> بخط النص نفسه، ولا يحتاج إلى خط إضافي</span></label>
+   </fieldset>
+   <div class="acts">
+    <button class="btn" id="go" disabled>ابدأ التدقيق</button>
+    <button class="btn ghost" id="stop" hidden>إيقاف</button>
+    <button class="btn ghost" id="resume" hidden>متابعة</button>
+    <button class="btn ghost" id="skip" hidden>تخطَّ هذا الجزء</button>
+   </div>
+   <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><p id="pmsg" role="status" aria-live="polite"></p></div>
+   <p class="perr" id="perr" role="alert" hidden></p>
+   <div class="res" id="res" hidden>
+    <div class="rnums" id="rnums"></div>
+    <div class="acts">
+     <button class="btn" id="dl1">تحميل الملف المدقَّق</button>
+     <button class="btn ghost" id="dl2">تحميل تقرير التدقيق</button>
+    </div>
+    <ol class="sample" id="rlist"></ol>
+   </div>
+  </div>
+  <details class="note">
+   <summary><h3>ملاحظة عامة في الآيات والأحاديث</h3></summary>
+   <p><b>الآيات القرآنية</b> تُكتب بالرسم العثماني كما يُدرجها «قرآن وورد 4»، بنمط مصحف المدينة – الإصدار الجديد افتراضيًّا، ويمكنك أن تختار نمطًا آخر من الأنماط الأربعة: مصحف المدينة – الإصدار القديم، أو حفص بالرسم العثماني، أو الإملائي المشكول. وتُنقل الآية من بيانات مصحف المدينة النبوية (مجمع الملك فهد) لا من الذاكرة، وتوضع بين القوسين المزهرين ﴿ ﴾ مع اسم السورة ورقم الآية.</p>
+   <p><b>الأحاديث النبوية الشريفة</b> تُكتب بخط غامق، مشكولةً بالحركات شكلًا كاملًا، بين علامتي تنصيص، دون تغيير ألفاظها.</p>
+   <p>ولا يُعدّ ما أجازه مجمع اللغة العربية بالقاهرة خطأً.</p>
+   <p><b>لتظهر الآيات في ملفك</b> ثبّت خط النمط الذي اخترته على جهازك (مرة واحدة)، وإلا ظهرت الآيات رموزًا غير مقروءة:</p>
+   <ul>
+    <li><a href="https://fonts.qurancomplex.gov.sa/wp-content/uploads/fonts/UthmanicHafs_v22.zip" target="_blank" rel="noopener noreferrer">تحميل خط حفص العثماني (KFGQPC HAFS Uthmanic Script)</a> من موقع خطوط مجمع الملك فهد، أو من <a href="https://fonts.qurancomplex.gov.sa/" target="_blank" rel="noopener noreferrer">صفحة الخطوط في الموقع</a>.</li>
+    <li><a href="https://github.com/nuqayah/qpc-fonts/archive/refs/heads/master.zip" target="_blank" rel="noopener noreferrer">تحميل خطوط صفحات مصحف المدينة كاملة (ملف مضغوط)</a>: مجلد <code>mushaf-v2</code> للإصدار الجديد (QCF2001–QCF2604)، ومجلد <code>mushaf</code> للإصدار القديم (QCF_P001–QCF_P604). ويمكن تصفحها في <a href="https://github.com/nuqayah/qpc-fonts" target="_blank" rel="noopener noreferrer">مستودع الخطوط</a>.</li>
+    <li>أو ثبّت <a href="https://nashr.qurancomplex.gov.sa/" target="_blank" rel="noopener noreferrer">برنامج مصحف المدينة للنشر الحاسوبي</a> من مجمع الملك فهد، أو «قرآن وورد»، فيثبّت خطوط المصحف تلقائيًّا.</li>
+   </ul>
+   <small>التثبيت في Windows: افتح ملف الخط ثم اضغط «تثبيت» (ولخطوط الصفحات حدّدها كلها، ثم اختر «تثبيت» من القائمة). وفي Mac: افتحها في «دفتر الخطوط». ويذكر تقرير التدقيق أسماء الخطوط التي يحتاج إليها ملفك.</small>
+  </details>
+ </div>
+</section>
+
 <div class="tools"><div class="tools-in">
  <input id="q" class="search" type="search" placeholder="ابحث بعنوان المصدر أو المؤلف أو الجهة…" aria-label="بحث في المكتبة">
  <div class="chips" id="chips" role="tablist" aria-label="التصنيفات"></div>
@@ -91,7 +200,7 @@ footer div{max-width:1180px;margin:0 auto}
 <main id="list"></main>
 
 <footer><div>
- مكتبة التدقيق اللغوي والتحرير والصياغة الأكاديمية – الإصدار الأول، 2026. تجميع: أ. عبد الحميد نبيل عبيد.<br>
+ مكتبة التدقيق اللغوي والتحرير والصياغة الأكاديمية، 2026. تجميع: أ. عبد الحميد نبيل عبيد.<br>
  روابط التحميل تقود إلى الملفات على مواقع الجهات التي تنشرها، وحقوق كل مصدر محفوظة لمؤلفه وناشره.
 </div></footer>
 
@@ -128,6 +237,539 @@ function render(){
 chips();render();
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=+b.dataset.c;chips();render();});
 $("#q").addEventListener("input",render);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* آيات «قرآن وورد 4»: بحث عن الآية وإخراجها بأنماط مصحف المدينة (منقول عن أداة المهارة) */
+function makeQuran(DATA){
+const SURAS="الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس".split(" ").map(s=>s.replace("_"," "));
+const FONT_HAFS="KFGQPC HAFS Uthmanic Script";
+const WAQF=new Set("ۖۗۘۙۚۛۜ");
+const SIGNS=new Set([...WAQF,"۞","۩"]);
+const HARAKAT=/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ]/g;
+function sk(t,dropAlef){
+  t=t.replace(HARAKAT,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+  t=t.replace(/[^ء-ي ]/g,"");
+  if(dropAlef)t=t.replace(/[اء]/g,"");
+  return t;
+}
+function toks(t){const ws=t.replace(/ /g," ").split(/\s+/).filter(Boolean);if(ws.length&&/^[٠-٩]+$/.test(ws[ws.length-1]))ws.pop();return ws;}
+const isSign=w=>[...w].every(c=>SIGNS.has(c));
+const cnt=(t,f)=>[...t].filter(f).length;
+const ayat=[],key=new Map();
+for(const r of DATA){
+  const tk=toks(r.t);
+  const a={s:r.s,a:r.a,text:r.t,toks:tk,words:tk.filter(w=>!isSign(w)),eml:r.e.split(" "),simple:r.w.split(" ").filter(Boolean),
+    v2:[r.p2,r.g2.split(" ")],v1:[r.p1,[...r.g1]],m:r.m,h:r.h};
+  key.set(r.s+":"+r.a,ayat.length);ayat.push(a);
+}
+let flat="";const owner=[];
+ayat.forEach((a,i)=>a.eml.forEach((w,j)=>{const c=sk(w).replace(/ /g,"");flat+=c;for(let k=0;k<c.length;k++)owner.push([i,j]);}));
+const e2h=i=>ayat[i].m||ayat[i].eml.map((_,k)=>k);
+const same=(x,y)=>x[0]===y[0]&&x[1]===y[1];
+function span(a,b){
+  const [i1,e1]=owner[a],[i2,e2]=owner[b-1];
+  const h1=e2h(i1)[e1]+1,h2=e2h(i2)[e2]+1;
+  const A1=ayat[i1],A2=ayat[i2];
+  const w1=h1===1,w2=h2===A2.words.length;
+  let ref;
+  if(i1===i2&&w1&&w2)ref=`${A1.s}:${A1.a}`;
+  else if(w1&&w2&&A1.s===A2.s)ref=`${A1.s}:${A1.a}-${A2.a}`;
+  else if(i1===i2)ref=`${A1.s}:${A1.a}:${h1}-${h2}`;
+  else ref=`${A1.s}:${A1.a}:${h1}-${A2.s}:${A2.a}:${h2}`;
+  return {ref,sura:SURAS[A1.s-1],text:display(parse(ref))};
+}
+function find(query,maxn=8){
+  let q=sk(query).replace(/ /g,"");
+  if(q.length>25)q=q.replace(/^(قال تعالي|قوله تعالي|قال الله تعالي|بسم الله الرحمن الرحيم)/,"");
+  const res=[];let start=0;
+  if(q)while(res.length<maxn){
+    const k=flat.indexOf(q,start);if(k<0)break;
+    const r=span(k,k+q.length);start=k+1;
+    r.whole_words=(k===0||!same(owner[k-1],owner[k]))&&(k+q.length===flat.length||!same(owner[k+q.length],owner[k+q.length-1]));
+    res.push(r);
+  }
+  res.sort((x,y)=>(x.whole_words===false)-(y.whole_words===false));
+  if(!res.length&&q.length>=8){
+    let best=null;
+    for(let L=q.length;L>=Math.max(8,Math.floor(q.length/2));L--){
+      for(let s0=0;s0<=q.length-L;s0+=Math.max(1,Math.floor(L/4))){
+        const k=flat.indexOf(q.slice(s0,s0+L));
+        if(k>=0){best=[k-s0,k-s0+q.length,L/q.length];break;}
+      }
+      if(best)break;
+    }
+    if(best){const r=span(Math.max(0,best[0]),Math.min(flat.length,best[1]));r.approx=Math.round(best[2]*100)/100;res.push(r);}
+  }
+  return res;
+}
+function parse(ref){
+  const m=/^(\d+):(\d+)(?::(\d+))?(?:-(?:(\d+):(\d+)(?::(\d+))?|(\d+)))?$/.exec(ref.trim());
+  if(!m)throw new Error("REF "+ref);
+  let [,s,a,w1,s2,a2,w2,x]=m;s=+s;a=+a;
+  const i1=key.get(s+":"+a);let i2;
+  if(s2){i2=key.get(+s2+":"+(+a2));w2=w2?+w2:ayat[i2].words.length;w1=w1?+w1:1;}
+  else if(x&&w1){i2=i1;w1=+w1;w2=+x;}
+  else if(x){i2=key.get(s+":"+(+x));w1=1;w2=ayat[i2].words.length;}
+  else{i2=i1;w1=w1?+w1:1;w2=m[3]?w1:ayat[i1].words.length;}
+  const segs=[];
+  for(let i=i1;i<=i2;i++){
+    const n=ayat[i].words.length,lo=i===i1?w1:1,hi=i===i2?w2:n;
+    if(!(1<=lo&&lo<=hi&&hi<=n))throw new Error("words out of range");
+    segs.push([i,lo,hi,lo===1&&hi===n]);
+  }
+  return segs;
+}
+function hafsSeg(i,lo,hi,whole){
+  const a=ayat[i];if(whole)return a.text;
+  const out=[];let wi=0;
+  for(const t of a.toks){
+    if(isSign(t)){if(lo<=wi&&wi<=hi&&!t.includes("۞")&&wi<hi)out.push(t);continue;}
+    wi++;if(lo<=wi&&wi<=hi)out.push(wi===lo?t.replace(/۞/g,""):t);
+  }
+  return out.join(" ").replace(/[ۖ-ۜ]+$/,"");
+}
+const display=segs=>segs.map(s=>hafsSeg(...s)).join(" ");
+function glyphOwner(i,style){
+  const a=ayat[i],[page,g]=a[style];
+  const own=[];let wi=0,pend=0;
+  for(const t of a.toks){
+    if(isSign(t)){if(t.includes("۞"))pend++;else for(let k=0;k<cnt(t,c=>SIGNS.has(c));k++)own.push(wi);continue;}
+    wi++;
+    for(let k=0;k<pend+cnt(t,c=>c==="۞");k++)own.push(-wi);pend=0;
+    own.push(wi);
+    for(let k=0;k<cnt(t,c=>WAQF.has(c))+cnt(t,c=>c==="۩");k++)own.push(wi);
+  }
+  own.push(0);
+  if(g.includes("None"))return [page,g,false];
+  return [page,g,own.length===g.length?own:null];
+}
+function imlaeiSeg(i,lo,hi,whole){
+  const a=ayat[i];if(whole)return a.simple.join(" ").trim();
+  const sw=a.simple.filter(w=>!isSign(w));
+  const h=a.h||sw.map((_,k)=>k+1);
+  return sw.filter((w,k)=>h[k]>=lo&&h[k]<=hi).join(" ");
+}
+function render(ref,style="v2",cite="[{sura}: {ayah}]",brackets=true){
+  const segs=parse(ref);let runs=[];const warn=[];
+  const fontOf={v2:p=>"QCF2"+String(p).padStart(3,"0"),v1:p=>"QCF_P"+String(p).padStart(3,"0")};
+  let eff=style;
+  if(style==="v1"||style==="v2"){
+    for(const [i,lo,hi,whole] of segs){
+      const own=glyphOwner(i,style)[2];
+      if(own===false||(!whole&&own===null)){eff="hafs";warn.push(`${ayat[i].s}:${ayat[i].a}`);break;}
+    }
+  }
+  segs.forEach(([i,lo,hi,whole],k)=>{
+    const sep=k?" ":"";
+    if(eff==="v1"||eff==="v2"){
+      const [page,g,own]=glyphOwner(i,eff);let pick;
+      if(whole)pick=g;
+      else{const fh=own.indexOf(hi);pick=g.filter((c,idx)=>{const o=own[idx];return 0<o&&lo<=o&&o<=hi&&!(o===hi&&idx>fh);});}
+      runs.push({text:sep+pick.join(" "),font:fontOf[eff](page)});
+    }else if(eff==="hafs")runs.push({text:sep+hafsSeg(i,lo,hi,whole),font:FONT_HAFS});
+    else runs.push({text:sep+imlaeiSeg(i,lo,hi,whole)+(whole&&segs.length>1?` (${ayat[i].a})`:""),font:null});
+  });
+  if(brackets)runs=[{text:"﴿",font:null},...runs,{text:"﴾",font:null}];
+  if(cite&&cite!=="none"){
+    const A1=ayat[segs[0][0]],A2=ayat[segs[segs.length-1][0]];
+    const ay=A1===A2?String(A1.a):(A1.s===A2.s?`${A1.a}-${A2.a}`:`${A1.a}–${SURAS[A2.s-1]}: ${A2.a}`);
+    runs.push({text:" "+cite.replace("{sura}",SURAS[A1.s-1]).replace("{ayah}",ay),font:null});
+  }
+  const merged=[];
+  for(const r of runs){if(merged.length&&merged[merged.length-1].font===r.font)merged[merged.length-1].text+=r.text;else merged.push({...r});}
+  return {ref,style:eff,requested_style:style,runs:merged,replace:merged.map(r=>r.text).join(""),display:display(segs),warnings:warn};
+}
+return {find,render,SURAS};
+}
+/* محرك مهارة التدقيق اللغوي العربي داخل المتصفح */
+function makeProofer(env){
+const {JSZip,DOMParser,XMLSerializer}=env;
+const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const RPR=["rStyle","rFonts","b","bCs","i","iCs","caps","smallCaps","strike","dstrike","outline","shadow","emboss","imprint","noProof","snapToGrid","vanish","webHidden","color","spacing","w","kern","position","sz","szCs","highlight","u","effect","bdr","shd","fitText","vertAlign","rtl","cs","em","lang","eastAsianLayout","specVanish","oMath"];
+const PASS=new Set(["hyperlink","ins","smartTag","fldSimple","sdt","sdtContent","customXml"]);
+const isW=(n,name)=>n&&n.nodeType===1&&n.namespaceURI===W&&(!name||n.localName===name);
+const kids=el=>Array.from(el.childNodes).filter(n=>n.nodeType===1);
+function runsOf(p){
+  const out=[];
+  (function walk(el){
+    for(const n of kids(el)){
+      if(isW(n,"r"))out.push(n);
+      else if(n.namespaceURI===W&&PASS.has(n.localName))walk(n);
+    }
+  })(p);
+  return out;
+}
+function normalizeRuns(p){
+  for(const r of runsOf(p)){
+    const content=kids(r).filter(n=>!isW(n,"rPr"));
+    if(content.length<=1)continue;
+    const rpr=kids(r).find(n=>isW(n,"rPr"));
+    for(const c of content){
+      const nr=r.cloneNode(false);
+      if(rpr)nr.appendChild(rpr.cloneNode(true));
+      nr.appendChild(c);
+      r.parentNode.insertBefore(nr,r);
+    }
+    r.parentNode.removeChild(r);
+  }
+}
+function pieces(p){
+  const out=[];let pos=0;
+  for(const r of runsOf(p)){
+    const c=kids(r).filter(n=>!isW(n,"rPr"))[0];
+    if(!c)continue;
+    if(isW(c,"t")){const s=c.textContent||"";out.push({r,t:c,kind:"text",a:pos,b:pos+s.length,s});pos+=s.length;}
+    else if(isW(c,"tab")||isW(c,"br")||isW(c,"cr")){const s=isW(c,"tab")?"\t":"\n";out.push({r,kind:"atom",a:pos,b:pos+1,s});pos+=1;}
+  }
+  return out;
+}
+const ptext=p=>pieces(p).map(x=>x.s).join("");
+function setT(t,s){t.textContent=s;t.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");}
+function splitAt(p,cut){
+  for(const x of pieces(p)){
+    if(x.kind==="text"&&x.a<cut&&cut<x.b){
+      const k=cut-x.a,right=x.r.cloneNode(true);
+      setT(x.t,x.s.slice(0,k));
+      setT(kids(right).find(n=>isW(n,"t")),x.s.slice(k));
+      x.r.parentNode.insertBefore(right,x.r.nextSibling);
+      return;
+    }
+  }
+}
+function setProp(run,name,attrs){
+  const d=run.ownerDocument;
+  let rpr=kids(run).find(n=>isW(n,"rPr"));
+  if(!rpr){rpr=d.createElementNS(W,"w:rPr");run.insertBefore(rpr,run.firstChild);}
+  for(const n of kids(rpr))if(isW(n,name))rpr.removeChild(n);
+  const el=d.createElementNS(W,"w:"+name);
+  for(const k in attrs||{})el.setAttributeNS(W,"w:"+k,attrs[k]);
+  const idx=RPR.indexOf(name);
+  const before=kids(rpr).find(n=>RPR.indexOf(n.localName)>idx);
+  rpr.insertBefore(el,before||null);
+}
+function applySpan(p,start,end,segs){
+  if(end<=start)return false;
+  splitAt(p,end);splitAt(p,start);
+  const inside=pieces(p).filter(x=>x.a>=start&&x.b<=end&&x.b>x.a);
+  if(!inside.length||inside.some(x=>x.kind!=="text"))return false;
+  if(inside[0].a!==start||inside[inside.length-1].b!==end)return false;
+  const first=inside[0].r;
+  for(const sg of segs){
+    const nr=first.cloneNode(true);
+    setT(kids(nr).find(n=>isW(n,"t")),sg.text);
+    setProp(nr,"highlight",{val:"yellow"});
+    if(sg.bold){setProp(nr,"b");setProp(nr,"bCs");}
+    if(sg.font)setProp(nr,"rFonts",{ascii:sg.font,hAnsi:sg.font,cs:sg.font,eastAsia:sg.font});
+    first.parentNode.insertBefore(nr,first);
+  }
+  for(const x of inside)x.r.parentNode.removeChild(x.r);
+  return true;
+}
+function inFallback(el){for(let n=el.parentNode;n;n=n.parentNode)if(n.localName==="Fallback")return true;return false;}
+async function load(buf){
+  const zip=await JSZip.loadAsync(buf);
+  const names=Object.keys(zip.files).filter(n=>/^word\/(document|footnotes|endnotes|header\d*|footer\d*)\.xml$/.test(n));
+  names.sort((a,b)=>(a==="word/document.xml"?-1:b==="word/document.xml"?1:a.localeCompare(b)));
+  if(!names.includes("word/document.xml"))throw new Error("ليس ملف Word صالحًا (.docx)");
+  const parts=[],paras=[];
+  for(const name of names){
+    const doc=new DOMParser().parseFromString(await zip.file(name).async("string"),"application/xml");
+    parts.push({name,doc});
+    const ps=Array.from(doc.getElementsByTagNameNS(W,"p"));
+    for(const p of ps){
+      if(inFallback(p))continue;
+      normalizeRuns(p);
+      const t=ptext(p);
+      if(t.trim())paras.push({id:paras.length,p,text:t,part:name});
+    }
+  }
+  return {zip,parts,paras};
+}
+async function save(state){
+  for(const {name,doc} of state.parts)state.zip.file(name,new XMLSerializer().serializeToString(doc));
+  return state.zip.generateAsync({type:"uint8array",compression:"DEFLATE"});
+}
+function batches(paras,maxChars=3500,maxN=35){
+  const out=[];let cur=[],n=0;
+  for(const x of paras){
+    if(cur.length&&(n+x.text.length>maxChars||cur.length>=maxN)){out.push(cur);cur=[];n=0;}
+    cur.push(x);n+=x.text.length;
+  }
+  if(cur.length)out.push(cur);
+  return out;
+}
+const LEVELS={
+ "محافظ":"المستوى المحافظ (الافتراضي): التصحيح الملزم فقط (إملاء، نحو، صرف، ضبط لازم، ترقيم، تعدية خاطئة، مطابقة، إحالة خاطئة) دون حذف أي معنى ودون إعادة صياغة. لا يُحذف إلا اللفظ الخاطئ نفسه ويُفضَّل الاستبدال على الحذف. التحسينات الأسلوبية والحشو والركاكة الصحيحة نحويًّا وما أجازه المجمع لا تُطبَّق، بل تُكتب في suggestions.",
+ "متوسط":"المستوى المتوسط: التصحيح الملزم، ومعه معالجة الحشو والتكرار والركاكة الواضحة والإحالات الغامضة بأقل تغيير، مع الحفاظ على أسلوب الكاتب. ما أجازه المجمع يبقى ويُذكر في suggestions.",
+ "شامل":"المستوى الشامل: التصحيح الملزم، ومعه التحرير الأسلوبي: إعادة بناء الجمل الركيكة، والتوازي، واستبدال الأفصح بما أجازه المجمع، والصياغة الأكاديمية، دون تغيير المعنى أو حذف فكرة."};
+const RULES=`أنت مدقق لغوي عربي محترف تطبّق منهج «مهارة التدقيق اللغوي العربي» (تجميع أ. عبد الحميد نبيل عبيد)، المستخلص من كتب مكتبة التدقيق اللغوي وقرارات مجمع اللغة العربية بالقاهرة.
+
+طبّق على كل فقرة المراحل بترتيبها: 1) الإملاء (همزات القطع والوصل: استخدام، انتهى، اثنان، الاختبار؛ الهمزة المتوسطة والمتطرفة: تساءل، قراءة، إجراءات، شؤون؛ التاء المربوطة والهاء؛ الألف اللينة والياء: إلى، على، في، الذي، مستوى؛ الألف الفارقة: كتبوا، يدعو، معلمو المدرسة؛ إن شاء الله؛ ما زال؛ ألّا؛ الأخطاء الطباعية). 2) النحو والصرف (العدد والمعدود، كان وإن وأخواتهما، جمع المذكر والمثنى والأسماء الخمسة، الممنوع من الصرف، المطابقة في التذكير والتأنيث والعدد بين الفعل والفاعل والصفة والموصوف والضمير ومرجعه، والناسخ يطابق اسمه لا خبره، حذف آخر المعتل المجزوم، همزة إنّ بعد القول، وتعدية الأفعال: أجاب عن، أثّر في، تخرّج في، ينبغي لك، أشار إلى أن، الاستناد إلى، نقترح أن، علم أنّ لا بأنّ، الغير مفيد ← غير المفيد، سوف لن ← لن، كلما ... كلما). 3) الضبط اللازم فقط: تنوين الفتح في كل نكرة منصوبة (الحال: قائلًا، المفعول المطلق، التمييز، الظرف: سابقًا، المفعول لأجله: نظرًا، خبر كان النكرة) ويُرسم على الحرف قبل الألف (كتابًا لا كتاباً)، ولا ألف بعد التاء المربوطة (مشاركةً) ولا بعد الهمزة المسبوقة بألف (بناءً لا بناءا)، والمضعّف: جدًّا، مهمًّا، حلًّا، والمنسوب المنصوب: نسبيًّا، أساسيًّا؛ والشدّة حيث يرفع اللبس (موحّد، محدَّث، مُعِدّ، فعّالة)؛ والمنقوص النكرة رفعًا وجرًّا: كافٍ، وافٍ. لا تنوين للمعرّف ولا للممنوع من الصرف ولا للأدوات (إذا، مهما، كلما، بينما، ربما، إنما) ولا للأفعال والضمائر، ولا لمجرور بحرف متصل. 4) الترقيم: الفاصلة العربية (،) والاستفهام (؟)، لا مسافة قبل العلامة ومسافة بعدها، لا مسافة داخل القوسين، واو العطف متصلة بما بعدها، فاصلة بعد الاستهلال الطويل، كل فقرة متن تنتهي بعلامة انتهاء والعناوين بلا نقطة، وكل مقولة منقولة (بعد قال/أضاف قائلًا) توضع بين علامتي تنصيص "..." إن خلت منهما ونصها باقٍ حرفيًّا. 5) الأسلوب بحسب المستوى. 6) الدلالة والإحالة: مرجع كل ضمير (لا تخترع مرجعًا).
+
+مبادئ حاكمة: لا تغيّر المعنى ولا موقف الكاتب ولا تؤلّف. لا تحذف جملة أو فكرة. لا تمسّ نص المقتبسات والشعر والكلام المنقول عن متحدث (ولو بالعامية) وعناوين المراجع وأسماء الأعلام، واذكر ما فيها في suggestions. لا تحذف علامات التنصيص الموجودة ولا تغيّر نوعها. ما أجازه المجمع (أكّد على، ساهم، تواجد بمعنى حضر، هامّ، اعتبر بمعنى عدّ، تقييم، رئيسي، مواضيع، بشكل، مسئول/مسؤول، مائة/مئة) ليس خطأ. وحّد الصور الجائزة على اختيار الكاتب الأغلب. عند الشك لا تغيّر واذكره في notes. الجودة لا الكثرة.
+
+الآيات القرآنية: لا تكتب نص آية من الذاكرة ولا تصحّح فيها شيئًا ولا تكتب لها تصويبًا في edits؛ فالمنصة تنقلها من بيانات مصحف المدينة. أضف إلى quran كل آية أو جزء آية مكتوب بالخط العادي (لا المكتوب بالرسم العثماني ولا ما بين ﴿ ﴾): text نص الآية وحده منسوخًا حرفيًّا من الفقرة، وfind النص الذي سيُستبدل منسوخًا حرفيًّا ويشمل الآية مع ما يحيط بها مباشرة من أقواس أو علامات تنصيص إن وُجدت (دون «قال تعالى:»)، وcited: true إن جاء بعدها مباشرة توثيق السورة ورقم الآية.
+الأحاديث النبوية والقدسية: المتن وحده (لا «قال رسول الله ﷺ:» ولا «رواه البخاري») يُكتب مشكولًا شكلًا كاملًا بألفاظ الكاتب نفسها، بين علامتي تنصيص (تبقى الموجودة بنوعها أو تُضاف "...")، مع "bold": true في التصويب، و"type": "ضبط". أقوال الصحابة والعلماء ليست أحاديث.
+
+صيغة التصويب: find نص منسوخ حرفيًّا من الفقرة (بمسافاته وعلاماته)، أقصر ما يميّز الموضع، غير فارغ؛ وreplace صوابه غير فارغ: عند الحذف اجعل find يشمل كلمة سليمة مجاورة تبقى في replace. التصويبات المتجاورة في عبارة واحدة تُجمع في عنصر واحد، والمواضع المتفرقة عناصر مستقلة بسياق يميّز كلًّا منها. type واحد من: إملاء، نحو، صرف، ضبط، ترقيم، معجم ودلالة، دلالة وإحالة، أسلوب وصياغة. level: «ملزم» لما لا يصح النص بدونه، أو «تحسين» للاختياري. reason تعليل مختصر، وsource المرجع إن عُرف (قل ولا تقل لمصطفى جواد، لغة الجرائد لليازجي، قواعد الإملاء، معجم تصحيح لغة الإعلام، نحو إتقان الكتابة للحسني، قرارات مجمع القاهرة...).`;
+function prompt(batch,level){
+  const lines=batch.map(x=>JSON.stringify({p:x.id,t:x.text})).join("\n");
+  return `${RULES}
+
+مستوى التدخل المطلوب: ${LEVELS[level]||LEVELS["محافظ"]}
+
+الفقرات (سطر JSON لكل فقرة: p رقمها، t نصها):
+${lines}
+
+أعد كائن JSON واحدًا فقط بهذه الصورة، دون أي نص آخر:
+{"edits":[{"p":3,"find":"قال المدير ان","replace":"قال المدير إنّ","type":"إملاء","level":"ملزم","reason":"همزة إنّ تُكسر بعد القول","source":"قواعد الإملاء"}],"suggestions":[{"p":5,"text":"اقتراح أسلوبي لم يُطبَّق"}],"notes":[{"p":7,"text":"ملاحظة للكاتب"}],"quran":[{"p":9,"text":"نص الآية كما في الفقرة","find":"(نص الآية كما في الفقرة)","cited":false}]}
+إن لم تجد شيئًا في قسم فاجعله قائمة فارغة.`;
+}
+function plan(state,res,level,qEdits=[]){
+  const byId=new Map(state.paras.map(x=>[x.id,x]));
+  const ok=[],extraSug=[];
+  const grouped=new Map();
+  for(const e of qEdits){if(!grouped.has(e.p))grouped.set(e.p,[]);grouped.get(e.p).push(e);}
+  const qs=(res&&Array.isArray(res.quran)?res.quran:[]).filter(q=>q&&typeof q.text==="string"&&q.text.length>3);
+  const qspans=x=>qs.filter(q=>Number(q.p)===x.id).map(q=>{const k=x.text.indexOf(q.text);return k<0?[0,0]:[k,k+q.text.length];});
+  for(const e of (res&&Array.isArray(res.edits)?res.edits:[])){
+    const x=byId.get(Number(e.p));
+    if(!x||typeof e.find!=="string"||typeof e.replace!=="string")continue;
+    const find=e.find,rep=e.replace.replace(/\n/g," ");
+    if(!find||!rep.trim()||find===rep)continue;
+    if(/[﴿﴾]/.test(find+rep))continue;
+    if(qspans(x).some(([a,b])=>{const k=x.text.indexOf(find);return k>=0&&k<b&&k+find.length>a;}))continue;
+    const lv=e.level==="تحسين"?"تحسين":"ملزم";
+    if(level==="محافظ"&&lv==="تحسين"){extraSug.push({p:x.id,text:`${find} ← ${rep}${e.reason?" ("+e.reason+")":""}`});continue;}
+    if(!grouped.has(x.id))grouped.set(x.id,[]);
+    grouped.get(x.id).push({p:x.id,find,replace:rep,type:String(e.type||"أخرى"),level:lv,reason:String(e.reason||""),source:String(e.source||""),bold:!!e.bold});
+  }
+  for(const [id,es] of grouped){
+    const t=byId.get(id).text;let cur=0;const spans=[];
+    for(const e of es){
+      if(e.quran){spans.push(e);continue;}
+      let k=t.indexOf(e.find,cur);if(k<0)k=t.indexOf(e.find);
+      if(k<0)continue;
+      e.start=k;e.end=k+e.find.length;cur=e.end;spans.push(e);
+    }
+    const qs2=spans.filter(e=>e.quran);
+    const keep=spans.filter(e=>e.quran||!qs2.some(q=>e.start<q.end&&e.end>q.start));
+    keep.sort((a,b)=>a.start-b.start||(b.quran?1:0)-(a.quran?1:0));
+    let last=-1;
+    for(const e of keep){if(e.start>=last){ok.push(e);last=e.end;}}
+  }
+  return {edits:ok,extraSug};
+}
+function apply(state,edits){
+  const byId=new Map(state.paras.map(x=>[x.id,x]));
+  const per=new Map();
+  for(const e of edits){if(!per.has(e.p))per.set(e.p,[]);per.get(e.p).push(e);}
+  const done=[],bad=[];
+  for(const [id,es] of per){
+    const x=byId.get(id);
+    es.sort((a,b)=>b.start-a.start);
+    let expect=x.text;
+    for(const e of es){
+      const okk=applySpan(x.p,e.start,e.end,e.runs||[{text:e.replace,bold:e.bold}]);
+      if(okk){expect=expect.slice(0,e.start)+e.replace+expect.slice(e.end);done.push(e);}
+    }
+    const got=ptext(x.p);
+    if(got!==expect)bad.push(id);
+    x.text=got;
+  }
+  done.sort((a,b)=>a.p-b.p||a.start-b.start);
+  return {done,bad};
+}
+const QSTYLES={v2:"مصحف المدينة – الإصدار الجديد",v1:"مصحف المدينة – الإصدار القديم",hafs:"حفص بالرسم العثماني",imlaei:"الإملائي المشكول"};
+function quranEdits(state,res,Q,style){
+  const byId=new Map(state.paras.map(x=>[x.id,x]));
+  const edits=[],miss=[];
+  for(const it of (res&&Array.isArray(res.quran)?res.quran:[])){
+    const x=byId.get(Number(it&&it.p));
+    if(!x||typeof it.text!=="string"||it.text.trim().length<3)continue;
+    const text=it.text.trim();
+    let span=typeof it.find==="string"&&it.find.includes(text)&&x.text.includes(it.find)?it.find:text;
+    const k=x.text.indexOf(span);
+    if(!Q||k<0){miss.push({p:x.id,text});continue;}
+    const f=Q.find(text);const best=f.find(r=>r.whole_words)||f[0];
+    if(!best||(best.approx&&best.approx<0.85)){miss.push({p:x.id,text});continue;}
+    let r;try{r=Q.render(best.ref,style,it.cited?"none":"[{sura}: {ayah}]");}catch(_){miss.push({p:x.id,text});continue;}
+    const cite=it.cited?"":r.replace.slice(r.replace.lastIndexOf(" ["));
+    edits.push({p:x.id,find:span,start:k,end:k+span.length,replace:r.replace,runs:r.runs,quran:true,ref:best.ref,
+      display:"﴿"+r.display+"﴾"+cite,fonts:r.runs.map(u=>u.font).filter(Boolean),
+      type:"إملاء",level:"ملزم",reason:`كتابة الآية بنمط ${QSTYLES[r.style]} كما في «قرآن وورد 4»`+(r.style!==style?" (لنقص رموزها في نمط المصحف المطلوب)":"")+(best.approx?"؛ وصُحّح نصها على المصحف":""),source:"مصحف المدينة النبوية – مجمع الملك فهد"});
+  }
+  return {edits,miss};
+}
+const X=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function run(text,o={}){
+  const sz=Math.round((o.size||12)*2);
+  const fn=o.font||"Arial";
+  return `<w:r><w:rPr><w:rFonts w:ascii="${fn}" w:hAnsi="${fn}" w:cs="${fn}"/>${o.bold?"<w:b/><w:bCs/>":""}${o.color?`<w:color w:val="${o.color}"/>`:""}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${o.hl?'<w:highlight w:val="yellow"/>':""}<w:rtl/></w:rPr><w:t xml:space="preserve">${X(text)}</w:t></w:r>`;
+}
+const par=(text,o={})=>`<w:p><w:pPr><w:bidi/><w:spacing w:after="${o.after??120}"/></w:pPr>${run(text,o)}</w:p>`;
+function table(head,rows,widths,hlCol){
+  const cell=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:""}</w:tcPr><w:p><w:pPr><w:bidi/><w:spacing w:after="0"/></w:pPr>${run(t,{size:o.font?12:10,bold:o.bold,hl:o.hl,font:o.font})}</w:p></w:tc>`;
+  const b=`<w:top w:val="single" w:sz="4" w:color="A8B9B5"/><w:left w:val="single" w:sz="4" w:color="A8B9B5"/><w:bottom w:val="single" w:sz="4" w:color="A8B9B5"/><w:right w:val="single" w:sz="4" w:color="A8B9B5"/><w:insideH w:val="single" w:sz="4" w:color="A8B9B5"/><w:insideV w:val="single" w:sz="4" w:color="A8B9B5"/>`;
+  return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${widths.reduce((a,c)=>a+c,0)}" w:type="dxa"/><w:tblBorders>${b}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>`+
+   `<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((h,i)=>cell(h,widths[i],{bold:true,fill:"DCE9E6"})).join("")}</w:tr>`+
+   rows.map(r=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((c,i)=>cell(c,widths[i],{hl:i===hlCol,bold:r.bold||(i===hlCol&&r.hb),font:i===hlCol?r.font:null})).join("")}</w:tr>`).join("")+`</w:tbl>`+par("",{after:60});
+}
+async function report(info){
+  const {file,level,date,edits,suggestions,notes,quran,stats,bad,qstyle}=info;
+  const qed=edits.filter(e=>e.quran);
+  const fonts=[...new Set(qed.flatMap(e=>e.fonts||[]))].sort();
+  const counts={};for(const e of edits)counts[e.type]=(counts[e.type]||0)+1;
+  const must=edits.filter(e=>e.level==="ملزم").length;
+  const hadith=edits.filter(e=>e.bold).length;
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  let body="";
+  body+=par("تقرير التدقيق اللغوي",{size:22,bold:true,color:"0F3B3A",after:60});
+  body+=par(file,{size:13,bold:true,after:40});
+  body+=par(`تاريخ التدقيق: ${date} | مستوى التدخل: ${level}`,{size:11,color:"555555",after:240});
+  body+=par("خلاصة",{size:15,bold:true,color:"0F3B3A"});
+  const summary=edits.length?`دُقّق الملف (${stats.paras} فقرة، نحو ${stats.words} كلمة) على المستوى ${level}، فطُبّق ${edits.length} تصويبًا مظللًا بالأصفر في الملف، أكثرها من نوع ${top.slice(0,3).map(([k,v])=>`${k} (${v})`).join("، ")}.`+(suggestions.length?` ودُوّن ${suggestions.length} اقتراحًا لم يُطبَّق في الملف.`:"")+(qed.length?` وكُتبت ${qed.length} آية بنمط ${QSTYLES[qstyle]||QSTYLES.v2}.`:"")+(quran.length?` وبقيت ${quran.length} آية لم تُطابَق في المصحف، فتُدرج يدويًّا.`:""):`دُقّق الملف (${stats.paras} فقرة) على المستوى ${level}، ولم يُعثر على ما يستوجب التصويب.`;
+  body+=par(summary);
+  body+=table(["نوع التصويب","عدد المواضع"],[...top.map(([k,v])=>[k,String(v)]),Object.assign(["المجموع",String(edits.length)],{bold:true})],[6000,3000]);
+  body+=par(`ملزم: ${must}، تحسين: ${edits.length-must}`,{size:11,color:"555555"});
+  if(edits.length){
+    body+=par("جدول التصويبات",{size:15,bold:true,color:"0F3B3A"});
+    body+=par("«ملزم»: تصحيح لا يصح النص بدونه. «تحسين»: تحرير اختياري. كل تصويب هنا مظلّل بالأصفر في الملف المدقَّق.",{size:11,color:"555555"});
+    body+=table(["م","قبل","بعد","النوع","الإلزام","التعليل والمرجع"],edits.map((e,i)=>Object.assign([String(i+1),e.find,e.quran?e.display:e.replace,e.type,e.level,e.reason+(e.source?` (المرجع: ${e.source})`:"")],{font:e.quran?"KFGQPC HAFS Uthmanic Script":null,hb:e.bold})),[500,2300,2300,1200,900,2800],2);
+  }
+  const list=(title,items)=>{if(!items.length)return;body+=par(title,{size:15,bold:true,color:"0F3B3A"});for(const s of items)body+=par("• "+s,{size:11.5,after:60});};
+  list("اقتراحات أسلوبية لم تُطبَّق",suggestions.map(s=>`(الفقرة ${s.p+1}) ${s.text}`));
+  if(qed.length){
+    body+=par("الآيات القرآنية",{size:15,bold:true,color:"0F3B3A"});
+    body+=par(`كُتبت الآيات بنمط «${QSTYLES[qstyle]||QSTYLES.v2}» كما يُدرجها «قرآن وورد 4»، منقولةً من بيانات مصحف المدينة النبوية (مجمع الملك فهد) لا من الذاكرة، بين القوسين المزهرين ﴿ ﴾ مع اسم السورة ورقم الآية.`,{size:11.5});
+    if(fonts.length)body+=par(`لتظهر الآيات صحيحةً يلزم تثبيت هذه الخطوط على الجهاز الذي يُفتح عليه الملف (روابط تحميلها في المنصة، أو يثبّتها «قرآن وورد» أو برنامج مصحف المدينة للنشر الحاسوبي): ${fonts.join("، ")}. وبدونها تظهر الآيات رموزًا غير مقروءة.`,{size:11,color:"555555"});
+  }
+  list("آيات لم تُطابَق في المصحف (تُدرج يدويًّا من «قرآن وورد 4»)",quran.map(q=>`(الفقرة ${q.p+1}) ${q.text}`));
+  list("ملاحظات للكاتب (لم تُغيَّر في الملف)",[...notes.map(s=>`(الفقرة ${s.p+1}) ${s.text}`),...(hadith?[`ضُبطت متون ${hadith} حديثًا بالشكل الكامل وخط غامق بين علامتي تنصيص؛ ويحسن مراجعة الضبط مع مصدر الحديث.`]:[]),...(bad.length?[`تعذّر التحقق الآلي من ${bad.length} فقرة بعد التطبيق؛ راجعها يدويًّا.`]:[])]);
+  body+=par("منهج التدقيق",{size:15,bold:true,color:"0F3B3A"});
+  body+=par("دُقّق الملف بمنهج «مهارة التدقيق اللغوي العربي» (تجميع أ. عبد الحميد نبيل عبيد) من منصة مكتبة التدقيق اللغوي، على مراحل: الإملاء، فالنحو والصرف، فالضبط اللازم، فالترقيم، فالأسلوب بحسب المستوى، فالدلالة والإحالة؛ مع الإبقاء على المعنى وبنية النص وتنسيقه، وعدم المساس بالاقتباسات والآيات. ما أجازه مجمع اللغة العربية بالقاهرة لا يُعدّ خطأ. المراجع: معاجم الأخطاء الشائعة، وكتب الإملاء والترقيم والنحو، وأدلة التحرير، وقرارات المجمع.",{size:11});
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="${W}"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1021" w:bottom="1134" w:left="1021" w:header="708" w:footer="708" w:gutter="0"/><w:bidi/></w:sectPr></w:body></w:document>`;
+  const z=new JSZip();
+  z.file("[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+  z.file("_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+  z.file("word/document.xml",doc);
+  return z.generateAsync({type:"uint8array",compression:"DEFLATE"});
+}
+return {load,save,batches,prompt,plan,apply,report,ptext,quranEdits,QSTYLES};
+}
+</script>
+<script>
+{
+const $=s=>document.getElementById(s);
+let P=null,sample=null,downloads=null,file=null,S=null,ctl=null,out=null,Q=null,Qp=null;
+const show=(id,v)=>{$(id).hidden=!v;};
+function err(msg){$("perr").textContent=msg||"";show("perr",!!msg);}
+function msg(t,frac){$("pmsg").textContent=t;if(frac!=null)$("bar").style.width=Math.round(frac*100)+"%";show("prog",true);}
+function setFile(f){
+  err("");show("res",false);S=null;
+  if(!f)return;
+  if(!/\.docx$/i.test(f.name)){file=null;$("go").disabled=true;err(/\.doc$/i.test(f.name)?"هذا ملف Word قديم (.doc). افتحه في Word واحفظه بصيغة .docx ثم ارفعه.":"اختر ملف Word بصيغة .docx.");return;}
+  file=f;$("pf-name").textContent=f.name;$("pf-meta").textContent=(f.size/1024).toFixed(0)+" كيلوبايت";
+  $("go").disabled=!(sample&&P);
+}
+$("pf").addEventListener("change",e=>setFile(e.target.files[0]));
+const drop=$("drop");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>setFile(e.dataTransfer.files[0]));
+const CODES={not_granted:"لم يُسمح للمنصة باستخدام Claude في حسابك، فلا يمكن التدقيق هنا.",sampling_disabled:"Claude غير متاح لحسابك حاليًّا.",session_expired:"انتهت جلستك في Claude. سجّل الدخول من جديد ثم اضغط «متابعة».",rate_limited:"بلغت حدّ الاستخدام المؤقت في حسابك. انتظر قليلًا ثم اضغط «متابعة»؛ ما دُقّق محفوظ.",invalid_json:"جاء رد Claude على هذا الجزء بصيغة غير مقروءة. اضغط «متابعة» لإعادة المحاولة، أو «تخطَّ هذا الجزء».",refused:"اعتذر Claude عن تدقيق هذا الجزء. يمكنك تخطّيه ومتابعة الباقي.",prompt_too_large:"هذا الجزء أطول مما يُرسل مرة واحدة. تخطَّه ومتابعة الباقي.",empty_completion:"لم يُرجع Claude شيئًا لهذا الجزء. أعد المحاولة أو تخطَّه."};
+const FATAL=new Set(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"]);
+async function start(){
+  err("");show("res",false);
+  const level=document.querySelector('input[name=lv]:checked').value;
+  const qstyle=document.querySelector('input[name=qs]:checked').value;
+  msg("جارٍ قراءة الملف وتحميل بيانات المصحف…",0);
+  if(!Q){if(!Qp)Qp=fetch("quran.json").then(r=>{if(!r.ok)throw new Error("quran");return r.json();}).then(d=>{Q=makeQuran(d);}).catch(()=>{Qp=null;});await Qp;}
+  try{
+    const st=await P.load(await file.arrayBuffer());
+    if(!st.paras.length)throw new Error("لا يحتوي الملف على نص يُدقَّق.");
+    const words=st.paras.reduce((a,x)=>a+x.text.split(/\s+/).filter(Boolean).length,0);
+    S={st,level,qstyle,bs:P.batches(st.paras),i:0,edits:[],sug:[],notes:[],quran:[],bad:[],skipped:[],name:file.name,stats:{paras:st.paras.length,words}};
+  }catch(e){show("prog",false);err("تعذّرت قراءة الملف: "+(e.message||"صيغة غير صالحة"));return;}
+  run();
+}
+async function run(){
+  ["resume","skip"].forEach(id=>show(id,false));show("stop",true);$("go").disabled=true;err("");
+  ctl=new AbortController();
+  while(S.i<S.bs.length){
+    const b=S.bs[S.i];
+    msg(`يدقّق Claude الجزء ${S.i+1} من ${S.bs.length} (الفقرات ${b[0].id+1}–${b[b.length-1].id+1})… قد يستغرق الجزء دقيقة أو أكثر.`,S.i/S.bs.length);
+    let res;
+    try{res=await sample.json(P.prompt(b,S.level),{modelTier:"complex",signal:ctl.signal});}
+    catch(e){
+      show("stop",false);$("go").disabled=!file;
+      if(e.code==="cancelled"){msg(`أُوقف التدقيق عند الجزء ${S.i+1} من ${S.bs.length}. ما دُقّق محفوظ.`);show("resume",true);show("skip",true);return;}
+      if(FATAL.has(e.code)){err(CODES[e.code]||"لا يمكن استخدام Claude هنا.");return;}
+      err(CODES[e.code]||"انقطع الاتصال أثناء تدقيق هذا الجزء. اضغط «متابعة» لإعادة المحاولة.");
+      show("resume",true);show("skip",true);return;
+    }
+    const q=P.quranEdits(S.st,res,Q,S.qstyle);S.quran.push(...q.miss);
+    const {edits,extraSug}=P.plan(S.st,res,S.level,q.edits);
+    const {done,bad}=P.apply(S.st,edits);
+    S.edits.push(...done);S.bad.push(...bad);S.sug.push(...extraSug);
+    for(const k of ["suggestions","notes"]){
+      const arr=Array.isArray(res&&res[k])?res[k]:[];
+      for(const it of arr)if(it&&typeof it.text==="string"&&it.text.trim())(k==="suggestions"?S.sug:S[k]).push({p:Number(it.p)||0,text:it.text.trim()});
+    }
+    S.i++;
+  }
+  show("stop",false);
+  await finish();
+}
+async function finish(){
+  msg("جارٍ إعداد الملفين…",1);
+  S.edits.sort((a,b)=>a.p-b.p||a.start-b.start);
+  if(S.skipped.length)S.notes.push({p:S.skipped[0],text:`لم تُدقَّق ${S.skipped.length} فقرة تُخطّيت (بدءًا من الفقرة ${S.skipped[0]+1}).`});
+  const base=S.name.replace(/\.docx$/i,"");
+  const d=new Date(),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const doc=await P.save(S.st);
+  const rep=await P.report({file:S.name,level:S.level,date,edits:S.edits,suggestions:S.sug,notes:S.notes,quran:S.quran,stats:S.stats,bad:S.bad,qstyle:S.qstyle});
+  out={doc:{filename:base+"_مدقق.docx",data:doc},rep:{filename:"تقرير_التدقيق_"+base+".docx",data:rep}};
+  const must=S.edits.filter(e=>e.level==="ملزم").length;
+  $("rnums").innerHTML="";
+  [[S.edits.length,"تصويبًا مظلَّلًا"],[must,"ملزمًا"],[S.sug.length,"اقتراحًا في التقرير"],[S.edits.filter(e=>e.quran).length,"آية بخط المصحف"]].forEach(([n,l])=>{const dv=document.createElement("div");const b=document.createElement("b");b.textContent=n;dv.append(b,l);$("rnums").append(dv);});
+  const ol=$("rlist");ol.innerHTML="";
+  for(const e of S.edits.slice(0,40)){
+    const li=document.createElement("li"),del=document.createElement("del"),ins=document.createElement("ins"),sm=document.createElement("small");
+    del.textContent=e.find;ins.textContent=e.quran?e.display:e.replace;if(e.quran)ins.className="q";sm.textContent=e.type;
+    li.append(del," ← ",ins,sm);ol.append(li);
+  }
+  msg(`اكتمل التدقيق: ${S.stats.paras} فقرة على المستوى ${S.level}.`,1);
+  show("res",true);$("go").disabled=!file;
+}
+async function dl(k){
+  if(!out)return;
+  if(!downloads){err("التحميل غير متاح في هذا العرض. افتح المنصة في متصفح على الحاسوب.");return;}
+  try{await downloads.save({filename:out[k].filename,data:new Blob([out[k].data])});err("");}
+  catch(e){if(e.code!=="declined")err(e.code==="rate_limited"?"نافذة تحميل مفتوحة بالفعل؛ أكملها ثم أعد المحاولة.":"تعذّر التحميل في هذا العرض.");}
+}
+$("go").addEventListener("click",()=>{if(file&&sample&&P)start();});
+$("stop").addEventListener("click",()=>ctl&&ctl.abort());
+$("resume").addEventListener("click",()=>S&&run());
+$("skip").addEventListener("click",()=>{if(!S)return;S.skipped.push(...S.bs[S.i].map(x=>x.id));S.i++;run();});
+$("dl1").addEventListener("click",()=>dl("doc"));
+$("dl2").addEventListener("click",()=>dl("rep"));
+(async()=>{
+  if(!window.JSZip){err("تعذّر تحميل أداة قراءة ملفات Word. أعد فتح الصفحة.");return;}
+  P=makeProofer({JSZip:window.JSZip,DOMParser,XMLSerializer});
+  if(!window.claude){
+    const box=document.querySelector(".pbox");box.textContent="";
+    const p=document.createElement("p");p.className="open-p";
+    p.textContent="تعمل أداة التدقيق بحسابك أنت في Claude، ولذلك تُستخدم من داخل Claude. اضغط الزر لتفتح المنصة نفسها هناك، وسجّل الدخول بحسابك، ثم ارفع ملفك ودقّقه.";
+    const a=document.createElement("a");a.className="btn";a.href="https://claude.ai/artifact/2hTKVQ8ocJu2JHonWGYamy";a.target="_blank";a.rel="noopener noreferrer";a.textContent="افتح أداة التدقيق في Claude";
+    box.append(p,a);return;
+  }
+  [sample,downloads]=await Promise.all([claude.use("sample"),claude.use("downloads")]);
+  if(!sample){err("التدقيق يعمل حين تُفتح المنصة داخل Claude وأنت مسجّل الدخول.");return;}
+  $("go").disabled=!file;
+})();
 }
 </script>
 </body>
