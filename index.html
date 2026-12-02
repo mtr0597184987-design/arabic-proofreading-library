@@ -32,7 +32,9 @@ h1{font-family:"RB","Reem Kufi",sans-serif;font-weight:700;font-size:clamp(32px,
 .contact a:hover,.contact a:focus-visible{border-bottom-color:#fff}
 footer .contact a{color:#cfe3de}
 body.tool-only .proof-head>p,body.tool-only footer{display:none}
-body.tool-only .proof{border:0}.by b{color:#fff;font-weight:600}
+body.tool-only .proof{border:0}
+.qnote{display:none!important}
+body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
 .intro p{margin:0 0 12px;font-size:16.5px;color:#d9e8e4;max-width:62ch}
 .nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}
 .nums div{font-size:14px;color:#cfe3de}.nums b{display:block;font-family:"Reem Kufi",sans-serif;font-size:clamp(30px,4vw,42px);line-height:1;color:#fff}
@@ -119,7 +121,7 @@ body.tool-only .hero,body.tool-only .tools,body.tool-only #list{display:none}
 .back{display:none;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--ink)}
 body.tool-only .back{display:inline-block}
 .qnote{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid var(--deep);border-radius:12px;padding:16px 20px;display:grid;gap:10px;font-size:15.5px}
-.qnote h3{margin:0;font-size:18px;font-weight:700;font-family:"Reem Kufi",sans-serif}
+.qnote h3{margin:0;font-size:17px;font-weight:600;font-family:"IBM Plex Sans Arabic",sans-serif}
 .qnote summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
 .qnote summary::-webkit-details-marker{display:none}
 .qnote summary::after{content:"اعرض الملاحظة +";flex:none;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px}
@@ -169,7 +171,7 @@ body.tool-only .back{display:inline-block}
    <p>ارفع ملف Word، فيدقّقه Claude فقرةً فقرة بمنهج المهارة ومراحلها، ثم يعيد إليك ملفين: الملف المدقَّق وكل تغيير فيه مظلَّل بالأصفر، وتقرير التدقيق في ملف Word. يعمل التدقيق بحسابك في Claude، ويُطلب إذنك عند أول استخدام.</p>
   <details class="qnote">
     <summary><h3>ملاحظة عامة في الآيات والأحاديث</h3></summary>
-    <p><b>الآيات القرآنية</b> تُكتب بالرسم العثماني كما يُدرجها «قرآن وورد 4»، بنمط مصحف المدينة – الإصدار الجديد افتراضيًّا، ويمكنك أن تختار نمطًا آخر من الأنماط الأربعة: مصحف المدينة – الإصدار القديم، أو حفص بالرسم العثماني، أو الإملائي المشكول. وتُنقل الآية من بيانات مصحف المدينة النبوية (مجمع الملك فهد) لا من الذاكرة، وتوضع بين القوسين المزهرين ﴿ ﴾ مع اسم السورة ورقم الآية.</p>
+    <p><b>الآيات القرآنية</b> تُكتب بالرسم العثماني، بنمط مصحف المدينة – الإصدار الجديد افتراضيًّا، ويمكنك أن تختار نمطًا آخر من الأنماط الأربعة: مصحف المدينة – الإصدار القديم، أو حفص بالرسم العثماني، أو الإملائي المشكول. وتُنقل الآية من بيانات مصحف المدينة النبوية (مجمع الملك فهد) لا من الذاكرة، وتوضع بين القوسين المزهرين ﴿ ﴾ مع اسم السورة ورقم الآية.</p>
     <p><b>الأحاديث النبوية الشريفة</b> تُكتب بخط غامق، مشكولةً بالحركات شكلًا كاملًا، بين علامتي تنصيص، دون تغيير ألفاظها.</p>
     <p>ولا يُعدّ ما أجازه مجمع اللغة العربية بالقاهرة خطأً.</p>
     <p><b>لتظهر الآيات في ملفك</b> ثبّت خط النمط الذي اخترته على جهازك (مرة واحدة)، وإلا ظهرت الآيات رموزًا غير مقروءة:</p>
