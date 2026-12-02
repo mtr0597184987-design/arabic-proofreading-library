@@ -37,6 +37,11 @@ body.tool-only .proof{border:0}
 .fonts span{display:flex;flex-wrap:wrap;gap:8px}
 .fonts a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;direction:ltr}
 .fonts small{color:var(--muted)}
+.skill{display:grid;gap:12px;font-size:15.5px}
+.skill h3{margin:0;font-size:19px;font-weight:700}
+.skill p{margin:0}
+.skill ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.skill small{color:var(--muted);font-size:14px}
 .qnote{display:none!important}
 body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
 .intro p{margin:0 0 12px;font-size:16.5px;color:#d9e8e4;max-width:62ch}
@@ -229,6 +234,20 @@ body.tool-only .back{display:inline-block}
   </div>
  </div>
 </section>
+
+<template id="skill-tpl">
+ <div class="skill" id="skill">
+  <h3>استخدم المهارة كاملة في حسابك على Claude</h3>
+  <p>المهارة نفسها بكل مراحلها وأدواتها: ضبط الأحاديث من كتب الحديث، وكتابة الآيات بخط مصحف المدينة، والملف المدقَّق مظلَّلًا بالأصفر، وتقرير التدقيق. تعمل بحسابك أنت في Claude، ومرة واحدة تكفي.</p>
+  <a class="btn" href="arabic-proofreading.zip" download>تحميل المهارة (ZIP)</a>
+  <ol>
+   <li>في Claude افتح <b>الإعدادات ← Capabilities</b>، وفعّل <b>Code execution and file creation</b>.</li>
+   <li>افتح <b>Customize ← Skills</b>، واضغط <b>+</b> ثم <b>Upload a skill</b>، واختر الملف الذي حمّلته.</li>
+   <li>افتح محادثة جديدة، وارفع ملف Word، واكتب: <b>دقّق هذا الملف</b>.</li>
+  </ol>
+  <small>ويمكنك أن تحدد في طلبك مستوى التدخل (محافظ، متوسط، شامل) أو نمط كتابة الآيات (مصحف المدينة الجديد أو القديم، حفص، الإملائي).</small>
+ </div>
+</template>
 
 <div class="tools"><div class="tools-in">
  <input id="q" class="search" type="search" placeholder="ابحث بعنوان المصدر أو المؤلف أو الجهة…" aria-label="بحث في المكتبة">
@@ -802,7 +821,15 @@ $("go").addEventListener("click",async()=>{
   if(!sample){
     $("go").disabled=true;err("");msg("جارٍ الاتصال بـ Claude…",0);
     await sampleReady;$("go").disabled=false;
-    if(!sample){show("prog",false);err("تعذّر الاتصال بـ Claude من هذه الصفحة. تأكد أنك مسجّل الدخول في Claude، ثم أعد تحميل الصفحة وحاول مرة أخرى. (رمز: "+(whyNo||"?")+")");return;}
+    if(!sample){
+      show("prog",false);err("");
+      const box=document.querySelector(".pbox");box.textContent="";
+      const p=document.createElement("p");p.className="open-p";
+      p.textContent="لا يتيح Claude لهذه الصفحة أن تدقّق بحسابك من هنا. استخدم المهارة نفسها في حسابك على Claude مباشرة، فهي تعمل بكامل مراحلها:";
+      const a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener noreferrer";
+      a.href="https://mtr0597184987-design.github.io/arabic-proofreading-library/#proof";a.textContent="تحميل المهارة وطريقة إضافتها";
+      box.append(p,a);return;
+    }
   }
   start();
 });
@@ -820,10 +847,7 @@ $("dl2").addEventListener("click",()=>dl("rep"));
   P=makeProofer({JSZip:window.JSZip,DOMParser,XMLSerializer});
   if(!window.claude){
     const box=document.querySelector(".pbox");box.textContent="";
-    const p=document.createElement("p");p.className="open-p";
-    p.textContent="تعمل أداة التدقيق بحسابك أنت في Claude، ولذلك تُستخدم من داخل Claude. اضغط الزر لتفتح المنصة نفسها هناك، وسجّل الدخول بحسابك، ثم ارفع ملفك ودقّقه.";
-    const a=document.createElement("a");a.className="btn";a.href="https://claude.ai/artifact/2hTKVQ8ocJu2JHonWGYamy#proof";a.target="_blank";a.rel="noopener noreferrer";a.textContent="افتح أداة التدقيق في Claude";
-    box.append(p,a);return;
+    const t=document.getElementById("skill-tpl");box.append(t.content.cloneNode(true));return;
   }
   $("go").disabled=!file;
   claude.use("downloads").then(d=>{downloads=d;}).catch(()=>{});
