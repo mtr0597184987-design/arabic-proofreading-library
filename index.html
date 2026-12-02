@@ -47,6 +47,7 @@ body.tool-only .proof{border:0}
 body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
 .intro p{margin:0 0 12px;font-size:16.5px;color:#d9e8e4;max-width:62ch}
 .nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}
+.nums .st{border-inline-start:1px solid #ffffff30;padding-inline-start:24px}
 .nums div{font-size:14px;color:#cfe3de}.nums b{display:block;font-family:"Reem Kufi",sans-serif;font-size:clamp(30px,4vw,42px);line-height:1;color:#fff}
 .sheet{background:#fffefb;color:#1d2b2a;border-radius:6px;padding:clamp(22px,3vw,34px) clamp(20px,3vw,32px);box-shadow:0 24px 50px #0006,0 2px 0 #fff3 inset;position:relative;transform:rotate(-1.2deg);font-family:"Amiri",serif;font-size:clamp(19px,2.2vw,24px);line-height:2.6}
 .sheet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 calc(2.6em - 1px),#d9e6ef 0 2.6em);background-size:100% 2.6em;opacity:.55;border-radius:6px;pointer-events:none}
@@ -160,7 +161,7 @@ body.tool-only .back{display:inline-block}
    </div>
    <p>تجمع هذه المكتبة في مكان واحد ما أُتيح للتحميل الحر من كتب وأدلة ودراسات في سلامة الكتابة العربية: من قواعد النحو والصرف والإملاء والترقيم، إلى معاجم الخطأ والصواب، وأدلة التحرير الصحفي والإداري والأكاديمي، وأبحاث التصحيح اللغوي الآلي.</p>
    <p>وفكرتها أن تكون مرجعًا عمليًّا للمدقق والمحرر والباحث، وأساسًا معرفيًّا تُستخلص منه القواعد والأمثلة لبناء مهارة ذكية في التدقيق اللغوي والصياغة الأكاديمية. رُتّبت المصادر في ثمانية عشر تصنيفًا، وقُدّم الأهم في كل تصنيف، ولكل مصدر زر يحمّل ملفه من موقعه الأصلي مباشرة.</p>
-   <div class="nums"><div><b>146</b>مصدرًا</div><div><b>18</b>تصنيفًا</div></div>
+   <div class="nums"><div><b>146</b>مصدرًا</div><div><b>18</b>تصنيفًا</div><div class="st" hidden><b id="st-v">0</b>زيارة</div><div class="st" hidden><b id="st-p">0</b>طلب تدقيق</div><div class="st" hidden><b id="st-b">0</b>تحميل لمصدر</div></div>
    <a class="go" href="#proof">دقّق ملفك بالمهارة</a>
   </div>
   <div class="sheet" aria-hidden="true">
@@ -866,6 +867,23 @@ $("stop").addEventListener("click",()=>ctl&&ctl.abort());
 $("resume").addEventListener("click",()=>S&&run());
 $("skip").addEventListener("click",()=>{if(!S)return;S.skipped.push(...S.bs[S.i].map(x=>x.id));S.i++;run();});
 $("dl1").addEventListener("click",()=>dl("doc"));
+(function(){
+  if(window.claude)return;
+  const B="https://abacus.jasoncameron.dev",NS="arabic-proofreading-library-mtr";
+  const call=(k,hit)=>fetch(`${B}/${hit?"hit":"get"}/${NS}/${k}`).then(r=>r.ok?r.json():(r.status===404?{value:0}:Promise.reject())).then(d=>Number(d.value)||0).catch(()=>null);
+  const put=(id,n)=>{if(n!=null)document.getElementById(id).textContent=n.toLocaleString("en");};
+  let first=true;try{first=!sessionStorage.getItem("apl-v");sessionStorage.setItem("apl-v","1");}catch(_){}
+  Promise.all([call("visits",first),call("proof",false),call("books",false)]).then(([v,p,b])=>{
+    if(v==null)return;
+    put("st-v",v);put("st-p",p);put("st-b",b);
+    document.querySelectorAll(".nums .st").forEach(x=>x.hidden=false);
+  });
+  document.addEventListener("click",e=>{
+    const a=e.target.closest&&e.target.closest("a.dl,a.sgo");if(!a)return;
+    const k=a.classList.contains("dl")?"books":"proof";
+    call(k,true).then(n=>put(k==="books"?"st-b":"st-p",n));
+  });
+})();
 document.querySelectorAll('input[name=qs]').forEach(r=>r.addEventListener("change",()=>{$("qs-cur").textContent=r.closest("label").querySelector("b").textContent;$("qs").open=false;}));
 function mode(){document.body.classList.toggle("tool-only",location.hash==="#proof"||(!!window.claude&&location.hash!=="#library"));}
 mode();window.addEventListener("hashchange",mode);
