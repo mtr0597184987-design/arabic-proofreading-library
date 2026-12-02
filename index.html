@@ -695,7 +695,7 @@ return {load,save,batches,prompt,plan,apply,report,ptext,quranEdits,QSTYLES};
 <script>
 {
 const $=s=>document.getElementById(s);
-let P=null,sample=null,downloads=null,file=null,S=null,ctl=null,out=null,Q=null,Qp=null;
+let sampleReady=Promise.resolve(null),P=null,sample=null,downloads=null,file=null,S=null,ctl=null,out=null,Q=null,Qp=null;
 const show=(id,v)=>{$(id).hidden=!v;};
 function err(msg){$("perr").textContent=msg||"";show("perr",!!msg);}
 function msg(t,frac){$("pmsg").textContent=t;if(frac!=null)$("bar").style.width=Math.round(frac*100)+"%";show("prog",true);}
@@ -704,7 +704,7 @@ function setFile(f){
   if(!f)return;
   if(!/\.docx$/i.test(f.name)){file=null;$("go").disabled=true;err(/\.doc$/i.test(f.name)?"هذا ملف Word قديم (.doc). افتحه في Word واحفظه بصيغة .docx ثم ارفعه.":"اختر ملف Word بصيغة .docx.");return;}
   file=f;$("pf-name").textContent=f.name;$("pf-meta").textContent=(f.size/1024).toFixed(0)+" كيلوبايت";
-  $("go").disabled=!(sample&&P);
+  $("go").disabled=!P;
 }
 $("pf").addEventListener("change",e=>setFile(e.target.files[0]));
 const drop=$("drop");
@@ -782,7 +782,15 @@ async function dl(k){
   try{await downloads.save({filename:out[k].filename,data:new Blob([out[k].data])});err("");}
   catch(e){if(e.code!=="declined")err(e.code==="rate_limited"?"نافذة تحميل مفتوحة بالفعل؛ أكملها ثم أعد المحاولة.":"تعذّر التحميل في هذا العرض.");}
 }
-$("go").addEventListener("click",()=>{if(file&&sample&&P)start();});
+$("go").addEventListener("click",async()=>{
+  if(!file||!P)return;
+  if(!sample){
+    $("go").disabled=true;err("");msg("جارٍ الاتصال بـ Claude…",0);
+    await sampleReady;$("go").disabled=false;
+    if(!sample){show("prog",false);err("تعذّر الاتصال بـ Claude من هذه الصفحة. تأكد أنك مسجّل الدخول في Claude، ثم أعد تحميل الصفحة وحاول مرة أخرى.");return;}
+  }
+  start();
+});
 $("stop").addEventListener("click",()=>ctl&&ctl.abort());
 $("resume").addEventListener("click",()=>S&&run());
 $("skip").addEventListener("click",()=>{if(!S)return;S.skipped.push(...S.bs[S.i].map(x=>x.id));S.i++;run();});
@@ -802,9 +810,9 @@ $("dl2").addEventListener("click",()=>dl("rep"));
     const a=document.createElement("a");a.className="btn";a.href="https://claude.ai/artifact/2hTKVQ8ocJu2JHonWGYamy#proof";a.target="_blank";a.rel="noopener noreferrer";a.textContent="افتح أداة التدقيق في Claude";
     box.append(p,a);return;
   }
-  [sample,downloads]=await Promise.all([claude.use("sample"),claude.use("downloads")]);
-  if(!sample){err("التدقيق يعمل حين تُفتح المنصة داخل Claude وأنت مسجّل الدخول.");return;}
   $("go").disabled=!file;
+  claude.use("downloads").then(d=>{downloads=d;}).catch(()=>{});
+  sampleReady=Promise.race([claude.use("sample").catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]).then(x=>{sample=x;return x;});
 })();
 }
 </script>
