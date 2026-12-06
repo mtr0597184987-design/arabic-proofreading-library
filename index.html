@@ -54,6 +54,26 @@ body.tool-only .proof{border:0}
 .skill ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
 .skill small{color:var(--muted);font-size:14px}
 .skill small a{color:var(--ink)}
+.cmts{background:var(--paper);border-top:1px solid var(--line);padding:clamp(32px,5vw,60px) max(5vw,16px)}
+.cmts-in{max-width:820px;margin:0 auto;display:grid;gap:16px}
+.cmts h2{border:0;padding:0;margin:0;font-size:clamp(24px,3vw,30px);font-weight:700;display:block}
+.cmts-lead{margin:0;color:var(--muted)}
+.cform{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cform input,.cform textarea{font:inherit;font-size:16px;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:1px}
+.cform{position:relative}
+.cform .hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden;clip-path:inset(50%)}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cbar span{font-size:13.5px;color:var(--muted)}
+.cmsg{margin:0;font-size:14.5px;color:var(--muted);min-height:1.4em}
+.clist{display:grid;gap:10px}
+.citem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.chead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:4px}
+.chead b{font-weight:600}
+.chead time{font-size:13px;color:var(--muted)}
+.citem p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cempty{margin:0;color:var(--muted);text-align:center;padding:12px}
+body.tool-only .cmts{display:none}
 .qnote{display:none!important}
 body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
 .intro p{margin:0 0 12px;font-size:16.5px;color:#d9e8e4;max-width:62ch}
@@ -306,6 +326,21 @@ body.tool-only .back{display:inline-block}
 </div></div>
 
 <main id="list"></main>
+
+<section class="cmts" id="comments" hidden>
+ <div class="cmts-in">
+  <h2>آراء وملاحظات</h2>
+  <p class="cmts-lead">جرّبت سَدِيد؟ اكتب رأيك أو ملاحظتك أو اقتراحك للتطوير، ويظهر لجميع الزوار مباشرة.</p>
+  <form id="cform" class="cform" novalidate>
+   <input id="cname" type="text" maxlength="60" placeholder="الاسم (اختياري)" aria-label="الاسم" autocomplete="name">
+   <textarea id="ctext" maxlength="1500" rows="4" placeholder="اكتب تعليقك هنا…" aria-label="التعليق" required></textarea>
+   <input id="chp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+   <div class="cbar"><span id="ccount">0 / 1500</span><button class="btn" id="csend" type="submit">نشر التعليق</button></div>
+   <p id="cmsg" class="cmsg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="clist" class="clist"><p class="cempty">جارٍ تحميل التعليقات…</p></div>
+ </div>
+</section>
 
 <footer><div>
  سَدِيد – التدقيق اللغوي والتحرير والصياغة الأكاديمية، 2026. إعداد وتجميع: أ. عبد الحميد نبيل عبيد.<br>
@@ -902,6 +937,41 @@ $("stop").addEventListener("click",()=>ctl&&ctl.abort());
 $("resume").addEventListener("click",()=>S&&run());
 $("skip").addEventListener("click",()=>{if(!S)return;S.skipped.push(...S.bs[S.i].map(x=>x.id));S.i++;run();});
 $("dl1").addEventListener("click",()=>dl("doc"));
+(function(){
+  const URL_C="";
+  if(window.claude||!URL_C)return;
+  const sec=document.getElementById("comments");sec.hidden=false;
+  const list=document.getElementById("clist"),form=document.getElementById("cform"),ta=document.getElementById("ctext"),nm=document.getElementById("cname"),msg=document.getElementById("cmsg"),btn=document.getElementById("csend"),cnt=document.getElementById("ccount");
+  const fmt=t=>{try{return new Date(t).toLocaleDateString("ar",{year:"numeric",month:"long",day:"numeric"});}catch(_){return "";}};
+  function draw(items){
+    list.textContent="";
+    if(!items.length){const p=document.createElement("p");p.className="cempty";p.textContent="لا توجد تعليقات بعد. كن أول من يكتب رأيه.";list.append(p);return;}
+    for(const it of items){
+      const d=document.createElement("article");d.className="citem";
+      const h=document.createElement("div");h.className="chead";
+      const b=document.createElement("b");b.textContent=String(it.n||"زائر");
+      const tm=document.createElement("time");tm.textContent=it.t?fmt(it.t):"";
+      h.append(b,tm);const p=document.createElement("p");p.textContent=String(it.c||"");
+      d.append(h,p);list.append(d);
+    }
+  }
+  function load(){
+    fetch(URL_C).then(r=>r.json()).then(d=>draw(Array.isArray(d.items)?d.items:[])).catch(()=>{list.textContent="";const p=document.createElement("p");p.className="cempty";p.textContent="تعذّر تحميل التعليقات الآن.";list.append(p);});
+  }
+  ta.addEventListener("input",()=>{cnt.textContent=ta.value.length+" / 1500";});
+  try{nm.value=localStorage.getItem("sadeed-name")||"";}catch(_){}
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const c=ta.value.trim();if(c.length<2){msg.textContent="اكتب تعليقك أولًا.";ta.focus();return;}
+    btn.disabled=true;msg.textContent="جارٍ النشر…";
+    try{localStorage.setItem("sadeed-name",nm.value.trim());}catch(_){}
+    fetch(URL_C,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({n:nm.value.trim(),c,hp:document.getElementById("chp").value})})
+      .then(r=>r.json()).then(d=>{if(!d.ok)throw 0;ta.value="";cnt.textContent="0 / 1500";msg.textContent="نُشر تعليقك، شكرًا لك.";load();})
+      .catch(()=>{msg.textContent="تعذّر النشر، حاول مرة أخرى بعد قليل.";})
+      .finally(()=>{btn.disabled=false;});
+  });
+  load();
+})();
 (function(){
   if(window.claude)return;
   const B="https://abacus.jasoncameron.dev",NS="arabic-proofreading-library-mtr";
