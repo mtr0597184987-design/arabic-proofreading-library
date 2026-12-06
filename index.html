@@ -950,7 +950,7 @@ $("stop").addEventListener("click",()=>ctl&&ctl.abort());
 $("resume").addEventListener("click",()=>S&&run());
 $("skip").addEventListener("click",()=>{if(!S)return;S.skipped.push(...S.bs[S.i].map(x=>x.id));S.i++;run();});
 $("dl1").addEventListener("click",()=>dl("doc"));
-const SADEED_API="";
+const SADEED_API="https://script.google.com/macros/s/AKfycbwLM-7iG821M5Atbf-fokxy2jXEwiGkgsjqUPbpOdpv6QLKCq80G8_L7Gga0qkcC1boZg/exec";
 (function(){
   const URL_C=SADEED_API;
   if(window.claude||!URL_C)return;
