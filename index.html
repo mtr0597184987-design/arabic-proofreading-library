@@ -72,6 +72,15 @@ body.tool-only .proof{border:0}
 .tick-form .hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
 #tf-msg{font-size:14px;color:var(--muted)}
 .tick-form[hidden],.tick[hidden]{display:none}
+.news{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #ffffff26;position:relative}
+.news[hidden]{display:none}
+.news label{font-size:15px;color:#eef6f3}.news label b{font-weight:600}
+.news input[type=email]{font:inherit;font-size:15px;padding:8px 12px;min-height:40px;width:min(280px,100%);border:1px solid #ffffff40;border-radius:8px;background:#ffffff12;color:#fff}
+.news input[type=email]::placeholder{color:#cfe3de99}
+.news input:focus{outline:2px solid #fff;outline-offset:1px}
+.news .btn{min-height:40px;padding:6px 20px;font-size:15px}
+.news .hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
+#nw-msg{flex-basis:100%;font-size:13px;color:#b9d2cc}
 body.tool-only .tick{display:none}
 .qnote{display:none!important}
 body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
@@ -330,14 +339,23 @@ body.tool-only .back{display:inline-block}
  <h2>مكتبة سَدِيد</h2>
  <p>المصادر التي استُخلص منها منهج التدقيق: 146 كتابًا ودليلًا وبحثًا في ثمانية عشر تصنيفًا، ولكل مصدر رابط تحميل من موقعه الأصلي. اضغط على أي تصنيف لعرض كتبه.</p>
 </section>
+<div class="libwrap">
 <div class="tools"><div class="tools-in">
  <input id="q" class="search" type="search" placeholder="ابحث بعنوان المصدر أو المؤلف أو الجهة…" aria-label="بحث في المكتبة">
  <div class="chips" id="chips" role="tablist" aria-label="التصنيفات"></div>
 </div></div>
 
 <main id="list"></main>
+</div>
 
 <footer><div>
+ <form class="news" id="news" hidden novalidate>
+  <label for="nw-e"><b>ليصلك جديد سَدِيد</b> اترك بريدك الإلكتروني:</label>
+  <input id="nw-e" type="email" maxlength="120" placeholder="example@mail.com" autocomplete="email" dir="ltr" required>
+  <input id="nw-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+  <button class="btn" id="nw-send" type="submit">اشترك</button>
+  <span id="nw-msg" role="status" aria-live="polite">لن يُنشر بريدك، ويُستعمل لإرسال جديد المنصة فقط.</span>
+ </form>
  سَدِيد – التدقيق اللغوي والتحرير والصياغة الأكاديمية، 2026. إعداد وتجميع: أ. عبد الحميد نبيل عبيد.<br>
  روابط التحميل تقود إلى الملفات على مواقع الجهات التي تنشرها، وحقوق كل مصدر محفوظة لمؤلفه وناشره.<br>
  <span class="lic">© 2026 أ. عبد الحميد نبيل عبيد. سَدِيد مبادرة مجانية، ومنهج التدقيق ومهارته وتصميم المنصة ملك لمعدّها، منشورة بترخيص <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ar" target="_blank" rel="noopener noreferrer">المشاع الإبداعي: نَسب المصنَّف – غير تجاري – منع الاشتقاق 4.0 (CC BY-NC-ND 4.0)</a>: يجوز استخدامها ومشاركتها مجانًا مع ذكر اسم المعدّ، ولا يجوز بيعها أو تعديلها أو نشرها بصيغة معدّلة إلا بإذن منه.</span>
@@ -932,8 +950,9 @@ $("stop").addEventListener("click",()=>ctl&&ctl.abort());
 $("resume").addEventListener("click",()=>S&&run());
 $("skip").addEventListener("click",()=>{if(!S)return;S.skipped.push(...S.bs[S.i].map(x=>x.id));S.i++;run();});
 $("dl1").addEventListener("click",()=>dl("doc"));
+const SADEED_API="";
 (function(){
-  const URL_C="";
+  const URL_C=SADEED_API;
   if(window.claude||!URL_C)return;
   const box=document.getElementById("tick"),track=document.getElementById("tick-track"),add=document.getElementById("tick-add"),form=document.getElementById("tick-form"),n=document.getElementById("tf-n"),c=document.getElementById("tf-c"),msg=document.getElementById("tf-msg"),send=document.getElementById("tf-send");
   function draw(items){
@@ -960,6 +979,21 @@ $("dl1").addEventListener("click",()=>dl("doc"));
       .catch(()=>{msg.textContent="تعذّر النشر، حاول بعد قليل.";}).finally(()=>{send.disabled=false;});
   });
   load();
+})();
+(function(){
+  if(window.claude||!SADEED_API)return;
+  const f=document.getElementById("news"),em=document.getElementById("nw-e"),bt=document.getElementById("nw-send"),ms=document.getElementById("nw-msg");
+  f.hidden=false;
+  let sent=false;try{sent=!!localStorage.getItem("sadeed-sub");}catch(_){}
+  if(sent){ms.textContent="أنت مشترك، وسيصلك جديد سَدِيد.";}
+  f.addEventListener("submit",e=>{
+    e.preventDefault();const v=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ms.textContent="اكتب بريدًا إلكترونيًا صحيحًا.";em.focus();return;}
+    bt.disabled=true;ms.textContent="جارٍ الاشتراك…";
+    fetch(SADEED_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"sub",email:v,hp:document.getElementById("nw-hp").value})})
+      .then(r=>r.json()).then(d=>{if(!d.ok)throw 0;em.value="";ms.textContent=d.dup?"بريدك مسجّل من قبل، شكرًا لك.":"تم الاشتراك، شكرًا لك. سيصلك جديد سَدِيد.";try{localStorage.setItem("sadeed-sub","1");}catch(_){}})
+      .catch(()=>{ms.textContent="تعذّر الاشتراك، حاول بعد قليل.";}).finally(()=>{bt.disabled=false;});
+  });
 })();
 
 (function(){
