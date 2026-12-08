@@ -12,10 +12,9 @@
    PICTURE: صفحة نص فيها أخطاء شائعة مشطوبة وصوابها فوقها
    COLOUR and TYPE: حبر أخضر داكن، ورق أبيض، أحمر التصحيح؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للمتن
    LAYOUT: رأس ممتد، مقدمة وصورة، ثم شريط بحث ثابت وفهرس التصنيفات */
-:root{color-scheme:light dark;
---bg:light-dark(#f7f8f6,#0d1f1f);--paper:light-dark(#ffffff,#132b2b);--ink:light-dark(#12302f,#e4eeeb);
---muted:light-dark(#566b69,#9db3af);--line:light-dark(#dbe4e1,#25403f);--deep:light-dark(#0f3b3a,#0a2828);
---red:light-dark(#b3261e,#ff7b6e);--chip:light-dark(#eef3f1,#1b3636)}
+:root{color-scheme:light dark;--bg:#f7f8f6;--paper:#ffffff;--ink:#12302f;--muted:#566b69;--line:#dbe4e1;--deep:#0f3b3a;--red:#b3261e;--chip:#eef3f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1f1f;--paper:#132b2b;--ink:#e4eeeb;--muted:#9db3af;--line:#25403f;--deep:#0a2828;--red:#ff7b6e;--chip:#1b3636}}
+:root[data-theme=dark]{--bg:#0d1f1f;--paper:#132b2b;--ink:#e4eeeb;--muted:#9db3af;--line:#25403f;--deep:#0a2828;--red:#ff7b6e;--chip:#1b3636}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "RB","IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -56,7 +55,7 @@ body.tool-only .proof{border:0}
 .skill small a{color:var(--ink)}
 .tick{position:relative;display:flex;align-items:center;gap:12px;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);flex-wrap:wrap}
 .tick-add{flex:none;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
-.tick-add:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.tick-add:focus-visible{outline:3px solid rgba(179,38,30,.55);outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
 .tick-win{flex:1;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .tick-track{display:flex;width:max-content;gap:40px;animation:tick var(--dur,40s) linear infinite}
 .tick-win:hover .tick-track,.tick-win:focus-within .tick-track{animation-play-state:paused}
@@ -101,7 +100,7 @@ body.tool-only .qnote{display:grid!important}.by b{color:#fff;font-weight:600}
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
 .tools-in{max-width:1180px;margin:0 auto}
 .search{width:100%;font:inherit;font-size:16px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:46px}
-.search:focus,.chip:focus-visible,.dl:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.search:focus,.chip:focus-visible,.dl:focus-visible{outline:3px solid rgba(179,38,30,.55);outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
 .chip{flex:none;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
 .chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
@@ -113,7 +112,7 @@ main{max-width:1180px;margin:0 auto;padding:8px max(5vw,16px) 40px}
 .cat summary h2{flex:1;margin:0;border:0;padding:14px 0}
 .cat summary::after{content:"عرض الكتب ▾";flex:none;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px}
 .cat[open] summary::after{content:"إخفاء ▴"}
-.cat summary:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px;border-radius:8px}
+.cat summary:focus-visible{outline:3px solid rgba(179,38,30,.55);outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px;border-radius:8px}
 .cat .list{padding:4px 0 22px}
 h2{font-family:"RB","Reem Kufi",sans-serif;font-weight:500;font-size:24px;margin:34px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:8px}
 h2 small{font:14px "IBM Plex Sans Arabic",sans-serif;color:var(--muted);white-space:nowrap}
@@ -145,7 +144,7 @@ body.tool-only .libhead{display:none}
 .proof h2{border:0;padding:0;margin:0 0 10px;font-size:clamp(24px,3vw,32px);font-weight:700;display:block}
 .proof-head p{margin:0;color:var(--muted);max-width:52ch}
 .pbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,24px);display:grid;gap:16px}
-.drop{display:grid;gap:4px;border:2px dashed color-mix(in srgb,var(--deep) 35%,var(--line));border-radius:12px;padding:22px 18px;text-align:center;cursor:pointer;background:var(--paper)}
+.drop{display:grid;gap:4px;border:2px dashed #9fb5b1;border:2px dashed color-mix(in srgb,var(--deep) 35%,var(--line));border-radius:12px;padding:22px 18px;text-align:center;cursor:pointer;background:var(--paper)}
 .drop.over,.drop:focus-within{border-color:var(--red)}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
@@ -153,6 +152,7 @@ body.tool-only .libhead{display:none}
 .lv{border:0;margin:0;padding:0;display:grid;gap:8px}
 .lv legend{font-weight:600;margin-bottom:6px}
 .lv label{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px;min-height:44px}
+.lv label.on{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
 .lv label:has(input:checked){border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
 .lv input{margin-top:6px;accent-color:var(--deep)}
 .lv b{font-weight:600;margin-inline-end:6px}
@@ -162,7 +162,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .open-p{margin:0;font-size:16px}
 .btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.btn:focus-visible{outline:3px solid rgba(179,38,30,.55);outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
 .bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--deep);transition:width .4s}
 .prog p{margin:8px 0 0;font-size:15px;color:var(--muted)}
@@ -182,7 +182,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .qs summary b{font-weight:500;color:var(--muted);font-size:15px}
 .qs summary::after{content:"تغيير ▾";margin-inline-start:auto;font-size:14px;font-weight:600;color:var(--ink)}
 .qs[open] summary::after{content:"إغلاق ▴"}
-.qs summary:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.qs summary:focus-visible{outline:3px solid rgba(179,38,30,.55);outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
 .qs .lv{padding:0 12px 12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body.tool-only .hero,body.tool-only .tools,body.tool-only #list{display:none}
@@ -194,7 +194,7 @@ body.tool-only .back{display:inline-block}
 .qnote summary::-webkit-details-marker{display:none}
 .qnote summary::after{content:"اعرض الملاحظة +";flex:none;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px}
 .qnote[open] summary::after{content:"أخفِ الملاحظة −"}
-.qnote summary:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:4px;border-radius:8px}
+.qnote summary:focus-visible{outline:3px solid rgba(179,38,30,.55);outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:4px;border-radius:8px}
 .qnote:not([open]){gap:0}
 .qnote p{margin:0}
 .qnote ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
@@ -1028,6 +1028,11 @@ $("dl2").addEventListener("click",()=>dl("rep"));
   sampleReady=Promise.race([claude.use("sample").then(x=>{if(!x)whyNo="null";return x;}).catch(e=>{whyNo="err:"+((e&&e.code)||"");return null;}),new Promise(r=>setTimeout(()=>{whyNo=whyNo||"timeout";r(null);},25000))]).then(x=>{sample=x;return x;});
 })();
 }
+</script>
+<script>
+(function(){function mark(){document.querySelectorAll(".lv label").forEach(function(l){var i=l.querySelector("input");l.classList.toggle("on",!!(i&&i.checked));});}
+document.addEventListener("change",function(e){if(e.target&&e.target.name==="lv")mark();});
+document.addEventListener("DOMContentLoaded",mark);setTimeout(mark,500);})();
 </script>
 </body>
 </html>
