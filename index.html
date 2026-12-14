@@ -202,9 +202,35 @@ body.tool-only .back{display:inline-block}
 .qnote small{color:var(--muted);font-size:14px}
 .sample ins.q{font-family:"Amiri Quran","Amiri",serif;font-size:18px;line-height:2}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.newsbar{background:#0a2928;border-bottom:1px solid #ffffff1f;padding:8px max(5vw,16px)}
+.newsbar[hidden]{display:none}
+.newsbar .news{justify-content:center;padding:0;margin:0;border:0;gap:6px 10px}
+.newsbar .news input[type=email]{min-height:36px;padding:6px 12px;width:min(240px,100%)}
+.newsbar .news .btn{min-height:36px;padding:4px 18px}
+.newsbar #nw-msg{flex-basis:auto;font-size:12.5px}
+body.tool-only .newsbar{display:none}
+.fnote{margin:10px 0 4px;padding:10px 14px;border:1px solid var(--line);border-inline-start:4px solid #f5d90a;border-radius:10px;background:var(--paper);font-size:14px;line-height:1.8}
+.fnote b{font-weight:600}
+.fnote a{color:var(--deep);font-weight:600}
+.fnote .fpg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.fnote .fpg input{font:inherit;font-size:14px;width:min(230px,100%);padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fnote .fpg button{font:inherit;font-size:14px;padding:5px 14px;border-radius:8px;border:1px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer}
+.fnote .fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fnote .fl a{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13px;text-decoration:none}
+.fnote small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
 </style>
 </head>
 <body>
+<div class="newsbar" id="newsbar" hidden>
+ <form class="news" id="news" hidden novalidate>
+  <label for="nw-e"><b>ليصلك جديد سَدِيد</b> اترك بريدك الإلكتروني:</label>
+  <input id="nw-e" type="email" maxlength="120" placeholder="example@mail.com" autocomplete="email" dir="ltr" required>
+  <input id="nw-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+  <button class="btn" id="nw-send" type="submit">اشترك</button>
+  <span id="nw-msg" role="status" aria-live="polite">لن يُنشر بريدك، ويُستعمل لإرسال جديد المنصة فقط.</span>
+ </form>
+</div>
 <header class="hero">
  <div class="hero-in">
   <div class="intro">
@@ -324,6 +350,7 @@ body.tool-only .back{display:inline-block}
     <label><input type="radio" name="sqs" value="الإملائي المشكول"><span><b>الإملائي المشكول</b> بخط النص نفسه، ولا يحتاج إلى خط إضافي</span></label>
    </fieldset>
   </details>
+  <div class="fnote" aria-live="polite"></div>
   <ol>
    <li>اختر المستوى ونمط الآيات، ثم اضغط الزر، فيفتح Claude وفيه طلب التدقيق مكتوبًا بما اخترت.</li>
    <li>أرفق ملف Word بالرسالة، ثم اضغط إرسال.</li>
@@ -349,13 +376,6 @@ body.tool-only .back{display:inline-block}
 </div>
 
 <footer><div>
- <form class="news" id="news" hidden novalidate>
-  <label for="nw-e"><b>ليصلك جديد سَدِيد</b> اترك بريدك الإلكتروني:</label>
-  <input id="nw-e" type="email" maxlength="120" placeholder="example@mail.com" autocomplete="email" dir="ltr" required>
-  <input id="nw-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-  <button class="btn" id="nw-send" type="submit">اشترك</button>
-  <span id="nw-msg" role="status" aria-live="polite">لن يُنشر بريدك، ويُستعمل لإرسال جديد المنصة فقط.</span>
- </form>
  سَدِيد – التدقيق اللغوي والتحرير والصياغة الأكاديمية، 2026. إعداد وتجميع: أ. عبد الحميد نبيل عبيد.<br>
  روابط التحميل تقود إلى الملفات على مواقع الجهات التي تنشرها، وحقوق كل مصدر محفوظة لمؤلفه وناشره.<br>
  <span class="lic">© 2026 أ. عبد الحميد نبيل عبيد. سَدِيد مبادرة مجانية، ومنهج التدقيق ومهارته وتصميم المنصة ملك لمعدّها، منشورة بترخيص <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ar" target="_blank" rel="noopener noreferrer">المشاع الإبداعي: نَسب المصنَّف – غير تجاري – منع الاشتقاق 4.0 (CC BY-NC-ND 4.0)</a>: يجوز استخدامها ومشاركتها مجانًا مع ذكر اسم المعدّ، ولا يجوز بيعها أو تعديلها أو نشرها بصيغة معدّلة إلا بإذن منه.</span>
@@ -821,6 +841,26 @@ return {load,save,batches,prompt,plan,apply,report,ptext,quranEdits,QSTYLES};
 <script>
 {
 const $=s=>document.getElementById(s);
+function fnote(el,qs){
+  const G="https://raw.githubusercontent.com/nuqayah/qpc-fonts/master/",ZIP="https://github.com/nuqayah/qpc-fonts/archive/refs/heads/master.zip";
+  const HAFS="https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/font/hafs.18.ttf";
+  const how="<small>التثبيت في Windows: افتح ملف الخط ثم اضغط «تثبيت». وفي Mac: افتحه في «دفتر الخطوط». ثم أعد فتح الملف في Word.</small>";
+  if(qs==="الإملائي المشكول"){el.innerHTML="<b>خطوط الآيات:</b> هذا النمط بخط النص نفسه، ولا يحتاج إلى تحميل أي خط.";return;}
+  if(qs==="حفص بالرسم العثماني"){el.innerHTML='<b>لتظهر الآيات في ملفك</b> ثبّت خط حفص على جهازك مرة واحدة: <a href="'+HAFS+'" target="_blank" rel="noopener" download>تحميل خط حفص العثماني</a> (ملف واحد).'+how;return;}
+  const v2=qs.indexOf("الجديد")>-1;
+  el.innerHTML='<b>لتظهر الآيات في ملفك</b> ثبّت خطوطها على جهازك، وإلا ظهرت رموزًا غير مقروءة. لكل صفحة من المصحف خط، وتقرير التدقيق يذكر أرقام الصفحات أو أسماء الخطوط التي تحتاجها آيات ملفك، فاكتبها هنا:'
+   +'<div class="fpg"><input type="text" inputmode="numeric" dir="ltr" placeholder="مثال: 2, 255 أو QCF2597" aria-label="أرقام صفحات المصحف"><button type="button">روابط الخطوط</button></div><div class="fl"></div>'
+   +'<small>أو <a href="'+ZIP+'" target="_blank" rel="noopener">حمّل خطوط المصحف كلها دفعة واحدة</a> (ملف مضغوط كبير، فيه الإصداران؛ ثبّت مجلد '+(v2?"mushaf-v2":"mushaf")+' منه).</small>'+how;
+  const inp=el.querySelector("input"),out=el.querySelector(".fl");
+  const make=()=>{
+    const pg=[...new Set((inp.value.replace(/QCF_?P/gi," ").replace(/QCF2(?=\d{3})/gi," ").match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=604))].slice(0,60);
+    out.innerHTML=pg.length?"":"<small>اكتب أرقام صفحات بين 1 و604.</small>";
+    pg.forEach(n=>{const p=String(n).padStart(3,"0"),f=v2?"QCF2"+p+".ttf":"QCF_P"+p+".TTF";
+      const a=document.createElement("a");a.href=G+(v2?"mushaf-v2/":"mushaf/")+f;a.target="_blank";a.rel="noopener";a.download=f;a.textContent="صفحة "+n;out.append(a);});
+  };
+  el.querySelector("button").addEventListener("click",make);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();make();}});
+}
 function skillBox(box){
   box.textContent="";box.append(document.getElementById("skill-tpl").content.cloneNode(true));
   const SK="https://mtr0597184987-design.github.io/arabic-proofreading-library/arabic-proofreading/SKILL.md";
@@ -829,6 +869,7 @@ function skillBox(box){
   const upd=()=>{
     const lv=box.querySelector("input[name=slv]:checked").value,qs=box.querySelector("input[name=sqs]:checked").value;
     box.querySelector(".sqs-cur").textContent=qs;
+    fnote(box.querySelector(".fnote"),qs);
     const q=`أريد تدقيق ملف Word لغويًّا بمهارة «التدقيق اللغوي العربي» (إعداد وتجميع أ. عبد الحميد نبيل عبيد)، وقد أرفقت الملف بهذه الرسالة.
 1. اقرأ المهارة كاملة من هذا الرابط، واتبع تعليماتها وأدواتها حرفيًّا: ${SK}
 (وإن تعذّر فمن هنا: ${RAW})
@@ -983,7 +1024,7 @@ const SADEED_API="https://script.google.com/macros/s/AKfycbwLM-7iG821M5Atbf-fokx
 (function(){
   if(window.claude||!SADEED_API)return;
   const f=document.getElementById("news"),em=document.getElementById("nw-e"),bt=document.getElementById("nw-send"),ms=document.getElementById("nw-msg");
-  f.hidden=false;
+  f.hidden=false;document.getElementById("newsbar").hidden=false;
   let sent=false;try{sent=!!localStorage.getItem("sadeed-sub");}catch(_){}
   if(sent){ms.textContent="أنت مشترك، وسيصلك جديد سَدِيد.";}
   f.addEventListener("submit",e=>{
