@@ -210,15 +210,11 @@ body.tool-only .back{display:inline-block}
 .newsbar .news .btn{min-height:36px;padding:4px 18px}
 .newsbar #nw-msg{flex-basis:auto;font-size:12.5px}
 body.tool-only .newsbar{display:none}
-.fnote{margin:10px 0 4px;padding:10px 14px;border:1px solid var(--line);border-inline-start:4px solid #f5d90a;border-radius:10px;background:var(--paper);font-size:14px;line-height:1.8}
+.fnote{margin:10px 0 4px;border:1px solid var(--line);border-inline-start:4px solid #f5d90a;border-radius:10px;background:var(--paper);font-size:14px}
+.fnote summary{cursor:pointer;padding:9px 14px;font-weight:600;color:var(--deep);list-style-position:inside}
+.fnote ul{margin:0;padding:0 34px 10px 14px;line-height:2}
 .fnote b{font-weight:600}
 .fnote a{color:var(--deep);font-weight:600}
-.fnote .fpg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
-.fnote .fpg input{font:inherit;font-size:14px;width:min(230px,100%);padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.fnote .fpg button{font:inherit;font-size:14px;padding:5px 14px;border-radius:8px;border:1px solid var(--deep);background:var(--deep);color:#fff;cursor:pointer}
-.fnote .fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.fnote .fl a{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13px;text-decoration:none}
-.fnote small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -350,7 +346,14 @@ body.tool-only .newsbar{display:none}
     <label><input type="radio" name="sqs" value="الإملائي المشكول"><span><b>الإملائي المشكول</b> بخط النص نفسه، ولا يحتاج إلى خط إضافي</span></label>
    </fieldset>
   </details>
-  <div class="fnote" aria-live="polite"></div>
+  <details class="fnote">
+   <summary>ملاحظة: خطوط الرسم العثماني</summary>
+   <ul>
+    <li><b>مصحف المدينة – الإصدار الجديد:</b> <a href="https://mtr0597184987-design.github.io/arabic-proofreading-library/fonts/mushaf-new-1.zip" download>الجزء الأول (ص 1–302)</a>، <a href="https://mtr0597184987-design.github.io/arabic-proofreading-library/fonts/mushaf-new-2.zip" download>الجزء الثاني (ص 303–604)</a></li>
+    <li><b>مصحف المدينة – الإصدار القديم:</b> <a href="https://mtr0597184987-design.github.io/arabic-proofreading-library/fonts/mushaf-old.zip" download>تحميل الخطوط</a></li>
+    <li><b>حفص بالرسم العثماني:</b> <a href="https://mtr0597184987-design.github.io/arabic-proofreading-library/fonts/hafs.18.ttf" download>تحميل الخط</a></li>
+   </ul>
+  </details>
   <ol>
    <li>اختر المستوى ونمط الآيات، ثم اضغط الزر، فيفتح Claude وفيه طلب التدقيق مكتوبًا بما اخترت.</li>
    <li>أرفق ملف Word بالرسالة، ثم اضغط إرسال.</li>
@@ -841,26 +844,6 @@ return {load,save,batches,prompt,plan,apply,report,ptext,quranEdits,QSTYLES};
 <script>
 {
 const $=s=>document.getElementById(s);
-function fnote(el,qs){
-  const G="https://raw.githubusercontent.com/nuqayah/qpc-fonts/master/",ZIP="https://github.com/nuqayah/qpc-fonts/archive/refs/heads/master.zip";
-  const HAFS="https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/font/hafs.18.ttf";
-  const how="<small>التثبيت في Windows: افتح ملف الخط ثم اضغط «تثبيت». وفي Mac: افتحه في «دفتر الخطوط». ثم أعد فتح الملف في Word.</small>";
-  if(qs==="الإملائي المشكول"){el.innerHTML="<b>خطوط الآيات:</b> هذا النمط بخط النص نفسه، ولا يحتاج إلى تحميل أي خط.";return;}
-  if(qs==="حفص بالرسم العثماني"){el.innerHTML='<b>لتظهر الآيات في ملفك</b> ثبّت خط حفص على جهازك مرة واحدة: <a href="'+HAFS+'" target="_blank" rel="noopener" download>تحميل خط حفص العثماني</a> (ملف واحد).'+how;return;}
-  const v2=qs.indexOf("الجديد")>-1;
-  el.innerHTML='<b>لتظهر الآيات في ملفك</b> ثبّت خطوطها على جهازك، وإلا ظهرت رموزًا غير مقروءة. لكل صفحة من المصحف خط، وتقرير التدقيق يذكر أرقام الصفحات أو أسماء الخطوط التي تحتاجها آيات ملفك، فاكتبها هنا:'
-   +'<div class="fpg"><input type="text" inputmode="numeric" dir="ltr" placeholder="مثال: 2, 255 أو QCF2597" aria-label="أرقام صفحات المصحف"><button type="button">روابط الخطوط</button></div><div class="fl"></div>'
-   +'<small>أو <a href="'+ZIP+'" target="_blank" rel="noopener">حمّل خطوط المصحف كلها دفعة واحدة</a> (ملف مضغوط كبير، فيه الإصداران؛ ثبّت مجلد '+(v2?"mushaf-v2":"mushaf")+' منه).</small>'+how;
-  const inp=el.querySelector("input"),out=el.querySelector(".fl");
-  const make=()=>{
-    const pg=[...new Set((inp.value.replace(/QCF_?P/gi," ").replace(/QCF2(?=\d{3})/gi," ").match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=604))].slice(0,60);
-    out.innerHTML=pg.length?"":"<small>اكتب أرقام صفحات بين 1 و604.</small>";
-    pg.forEach(n=>{const p=String(n).padStart(3,"0"),f=v2?"QCF2"+p+".ttf":"QCF_P"+p+".TTF";
-      const a=document.createElement("a");a.href=G+(v2?"mushaf-v2/":"mushaf/")+f;a.target="_blank";a.rel="noopener";a.download=f;a.textContent="صفحة "+n;out.append(a);});
-  };
-  el.querySelector("button").addEventListener("click",make);
-  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();make();}});
-}
 function skillBox(box){
   box.textContent="";box.append(document.getElementById("skill-tpl").content.cloneNode(true));
   const SK="https://mtr0597184987-design.github.io/arabic-proofreading-library/arabic-proofreading/SKILL.md";
@@ -869,7 +852,6 @@ function skillBox(box){
   const upd=()=>{
     const lv=box.querySelector("input[name=slv]:checked").value,qs=box.querySelector("input[name=sqs]:checked").value;
     box.querySelector(".sqs-cur").textContent=qs;
-    fnote(box.querySelector(".fnote"),qs);
     const q=`أريد تدقيق ملف Word لغويًّا بمهارة «التدقيق اللغوي العربي» (إعداد وتجميع أ. عبد الحميد نبيل عبيد)، وقد أرفقت الملف بهذه الرسالة.
 1. اقرأ المهارة كاملة من هذا الرابط، واتبع تعليماتها وأدواتها حرفيًّا: ${SK}
 (وإن تعذّر فمن هنا: ${RAW})
